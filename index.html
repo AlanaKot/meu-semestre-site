@@ -18,7 +18,7 @@ try { const t = localStorage.getItem("meu-semestre-tema"); if (t === "light" || 
 </script>
 <style>
 /* Visual no padrão dos apps do iPhone: título grande, listas agrupadas em quadros sobre fundo cinza,
-   barra de abas embaixo no celular (pílula flutuante no topo em telas largas). A cor do app é escolhida no botão Aparência (azul do iPhone 14 por padrão). */
+   barra de abas embaixo no celular (pílula flutuante no topo em telas largas). A cor do app é escolhida em Ajustes → Aparência (azul do iPhone 14 por padrão). */
 :root{
   --bg:#f2f2f7; --surface:#ffffff; --surface-2:#e9e9ee; --line:rgba(60,60,67,.2);
   --fg:#000000; --muted:#6c6c70; --ink:#8e8e93;
@@ -81,7 +81,7 @@ header button.topo-btn[hidden]{display:none}
 #hoje{font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}
 h1{font-family:var(--f-display);font-weight:700;font-size:2.125rem;line-height:1.15;letter-spacing:-.022em;margin:0;text-wrap:balance}
 .sub{color:var(--muted);font-size:.8rem}
-#status{text-align:center;margin-block:0;padding-bottom:28px}
+#status{text-align:center;margin-block:0;padding-bottom:96px}
 .erro{color:var(--bad);font-size:.9rem;font-weight:500;margin:0}
 
 /* abas: pílula flutuante no topo (telas largas) */
@@ -154,8 +154,8 @@ button.danger{color:var(--bad)}
 .row .t{font-size:1.0625rem;letter-spacing:-.02em;overflow-wrap:anywhere}
 .row .m{color:var(--muted);font-size:.84rem;overflow-wrap:anywhere}
 .row[data-edit],.row:has(>button[data-edit]){cursor:pointer}
-.row:not(.tarefa)>button.ghost[data-edit]{font-size:0;min-width:28px;padding-inline:8px 2px;color:var(--ink)}
-.row:not(.tarefa)>button.ghost[data-edit]::after{content:"";display:inline-block;width:8px;height:8px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg);opacity:.7}
+.row>button.ghost[data-edit]{font-size:0;min-width:28px;padding-inline:8px 2px;color:var(--ink)}
+.row>button.ghost[data-edit]::after{content:"";display:inline-block;width:8px;height:8px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg);opacity:.7}
 .row:has(>.pn){--rec:42px}
 .pn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--fill);color:var(--muted);font:700 .94rem var(--f-num)}
 .pn.ok{background:var(--accent-fill);color:var(--accent-ink)}
@@ -265,7 +265,7 @@ button.mi-folga,button.mi-folga:hover{background:var(--warn-bg);color:var(--warn
 .evol .eixo.min{fill:var(--fg);font-weight:600}
 .evol .alvo{fill:transparent;cursor:pointer;outline:none}
 .evol .alvo:focus-visible{stroke:var(--accent);stroke-width:2}
-section:has(.evols){position:relative}
+section:has(.evol){position:relative}
 .dica{position:absolute;z-index:3;pointer-events:none;background:var(--fg);color:var(--bg);font-size:.8rem;padding:4px 8px;border-radius:8px;white-space:nowrap}
 .achado{width:100%;text-align:left;background:none;border:0;border-bottom:.5px solid var(--line);border-radius:0;color:inherit;font:inherit;cursor:pointer;min-height:44px}
 .achado:hover{background:var(--fill)}
@@ -276,6 +276,80 @@ section:has(.evols){position:relative}
 .big{font-family:var(--f-num);font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums}
 .count{font-size:.72rem;font-weight:600;text-transform:uppercase;min-width:48px;text-align:center;color:var(--accent)}
 .count b{display:block;font-family:var(--f-num);font-size:1.5rem;font-weight:700;line-height:1.1;color:var(--fg);text-transform:none;font-variant-numeric:tabular-nums}
+
+/* botão + (adicionar), sempre no canto de baixo, e a folha com o que dá para criar */
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:7;width:56px;height:56px;min-height:56px!important;padding:0!important;
+  border-radius:50%;background:var(--accent-fill);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}
+.fab:hover{background:var(--accent-fill);filter:brightness(1.08)}
+.fab svg{width:26px;height:26px;stroke-width:2.4}
+.add-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.add-grid button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:84px;padding:12px;border-radius:14px;
+  background:var(--campo);color:var(--fg);text-align:left;font-size:1rem;line-height:1.2}
+.add-grid button:hover{background:var(--campo);filter:brightness(.97)}
+.add-grid .ic{background:var(--accent-fill)}
+/* Ajustes: lista de opções com o nome em preto e um resumo cinza embaixo */
+.opcoes.lista{background:var(--campo)}
+.opcoes.lista button{color:var(--fg);gap:12px}
+.opcoes.lista button span:first-child{color:var(--fg);font-size:1.0625rem}
+.opcoes.lista small{display:block;color:var(--muted);font-size:.84rem;font-weight:400}
+/* texto logo abaixo do título da aba */
+.intro{margin:-4px 4px 18px}
+.mt{margin-top:26px}
+.chev{width:8px;height:8px;border-top:2px solid var(--ink);border-right:2px solid var(--ink);transform:rotate(45deg);opacity:.7;flex:none;margin-right:4px}
+.chev.esq{transform:rotate(-135deg);margin:0 2px 0 4px;border-color:currentColor;opacity:1}
+a.row{color:inherit;text-decoration:none}
+.row .dir{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.lin{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lin>span:first-child{white-space:nowrap}
+a.link{color:var(--accent);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+a.link:hover{opacity:.8}
+.tarefa-plano{padding:8px 0;gap:8px}
+.tarefa-plano .est{flex:1;min-width:0;padding:0}
+.txt-warn{color:var(--warn)!important;font-weight:600}
+.txt-bad{color:var(--bad)!important;font-weight:600}
+button.mais{width:44px;height:44px;min-height:44px;padding:0!important;border-radius:50%;background:var(--fill);font-size:1.5rem;font-weight:400;line-height:1;flex:none}
+button.play{width:40px;height:40px;min-height:40px;padding:0!important;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:grid;place-items:center;flex:none}
+button.play svg{width:15px;height:15px;fill:currentColor;stroke:none}
+/* cartões das matérias e tela de uma matéria */
+.card-top{display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none}
+.card-top .grow{min-width:0;flex:1}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;gap:1px;padding:8px 10px;border-radius:10px;background:var(--fill);color:inherit;text-decoration:none;min-width:0}
+.tile small{font-size:.75rem;color:var(--muted)}
+.tile b{font:700 1.25rem var(--f-num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile b i{font:500 .84rem var(--f-body);font-style:normal;color:var(--muted)}
+.tile b.ok{color:var(--ok)}.tile b.warn{color:var(--warn)}.tile b.bad{color:var(--bad)}
+.card .chips{margin-top:0}
+a.voltar{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--accent);text-decoration:none;font-size:1.0625rem}
+/* cronograma no celular: faixa com os 7 dias e a lista do dia escolhido */
+.tira{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:22px}
+.tira button{min-height:64px!important;padding:0!important;border-radius:12px;background:var(--surface);color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tira button small{font-size:.72rem;font-weight:600;text-transform:uppercase;color:var(--muted)}
+.tira button b{font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums}
+.tira button i{width:5px;height:5px;border-radius:50%}
+.tira button i.tem{background:var(--accent)}
+.tira button.hj:not([aria-pressed="true"]) b{color:var(--accent)}
+.tira button[aria-pressed="true"],.tira button[aria-pressed="true"]:hover{background:var(--accent-fill);color:var(--accent-ink)}
+.tira button[aria-pressed="true"] small{color:inherit;opacity:.85}
+.tira button[aria-pressed="true"] i.tem{background:var(--accent-ink)}
+.so-cel{display:none}
+@media (max-width:760px){.so-cel{display:block}.so-largo{display:none}}
+.pl{display:grid!important;grid-template-columns:minmax(0,8em) minmax(0,1fr) auto;align-items:center;gap:10px}
+.pl .meter{margin:0}
+.row.cancel .t{text-decoration:line-through;opacity:.6}
+.pl .t{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* provas: uma linha por matéria que abre as notas */
+details.acc+details.acc{border-top:.5px solid var(--line)}
+details.acc>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:11px 0;min-height:56px;cursor:pointer}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);margin:0 4px 4px 0;flex:none;opacity:.7}
+details.acc[open]>summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
+details.acc>summary .grow{flex:1;min-width:0}
+.acc-corpo{padding:0 0 12px 22px;display:flex;flex-direction:column;gap:8px}
+.acc-corpo .list{margin-right:0}
+.acc-corpo .evol{max-width:420px;margin-top:4px}
+.grande{min-height:50px;border-radius:14px;font-size:1.0625rem;width:100%}
+.cron-meta{display:flex;flex-direction:column;gap:6px;border-top:.5px solid var(--line);padding:12px 0 4px}
 
 /* formulários: folha */
 dialog{border:0;border-radius:14px;background:var(--folha);color:var(--fg);padding:0;width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 40px);box-shadow:0 24px 60px -20px rgba(0,0,0,.5)}
@@ -386,7 +460,8 @@ textarea{min-height:76px;resize:vertical}
   .dt .filter{flex:1 0 100%;justify-content:flex-end;flex-wrap:nowrap;gap:10px;margin:4px 0 6px}
   #hoje{order:2}
   header{padding-top:calc(env(safe-area-inset-top,0px) + 2px)}
-  #status{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  #status{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+  .fab{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:14px 14px 0 0;max-height:calc(100dvh - 20px - env(safe-area-inset-top,0px))}
   dialog form{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
@@ -419,7 +494,7 @@ textarea{min-height:76px;resize:vertical}
 <header>
   <div class="wrap">
     <div class="dt"><span id="hoje"></span>
-      <div class="filter"><button class="ghost" id="instalar" hidden>Instalar</button><button class="topo-btn" id="tema" aria-label="Aparência" title="Aparência">◐</button><button class="topo-btn" id="sinc" hidden aria-label="Sincronizar" title="Sincronizar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 8.6 4.25 4.25 0 0 1 17 18.5"/><path d="M12 12.5v7M9.5 15l2.5-2.5 2.5 2.5"/></svg></button><button class="topo-btn" id="bkp" aria-label="Backup" title="Backup"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4.5" rx="1.2"/><path d="M5 9v9.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V9M10 13h4"/></svg></button></div></div>
+      <div class="filter"><button class="topo-btn" id="sinc" hidden aria-label="Sincronizar" title="Sincronizar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 8.6 4.25 4.25 0 0 1 17 18.5"/><path d="M12 12.5v7M9.5 15l2.5-2.5 2.5 2.5"/></svg></button><button class="topo-btn" id="buscar" aria-label="Buscar" title="Buscar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></svg></button><button class="topo-btn" id="ajustes" aria-label="Ajustes" title="Ajustes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div></div>
     <h1 id="titulo">Hoje</h1>
   </div>
 </header>
@@ -427,6 +502,7 @@ textarea{min-height:76px;resize:vertical}
 <main class="wrap" id="view"></main>
 <p class="wrap sub" id="status">Carregando…</p>
 
+<button class="fab" id="adicionar" aria-label="Adicionar" title="Adicionar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <dialog id="dlg"><form id="frm" method="dialog"></form></dialog>
 <div class="toast" id="toast" hidden></div>
 
@@ -459,6 +535,8 @@ const mat = id => S.materias.find(m => m.id === id);
 const corDe = id => mat(id)?.cor || "#6b7a8f";
 const nomeDe = id => mat(id)?.nome || "Sem matéria";
 const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36);
+// abre a janela (#dlg); se ela já está aberta (ex.: veio de Ajustes ou do botão +), só troca o conteúdo
+function mostrarDlg(){ if (!$("#dlg").open) $("#dlg").showModal(); }
 // aviso rápido no pé da tela; "acao" é um botão opcional, como Desfazer
 function toast(msg, acao, fn){ const t=$("#toast"); t.textContent=msg;
   if (acao){ const b=document.createElement("button"); b.className="ghost"; b.textContent=acao; b.onclick=()=>{ t.hidden=true; fn(); }; t.append(b); }
@@ -647,7 +725,7 @@ async function sincronizar(interativo){
 }
 function iniciarSinc(){
   if (!PODE_SINC) return;
-  $("#sinc").hidden = false;
+  $("#sinc").hidden = !sinc.conectado;
   if (sinc.conectado) ligarSinc();
 }
 function ligarSinc(){
@@ -692,7 +770,7 @@ function abrirSinc(){
     } else bt.disabled = true;
     const ok = await sincronizar(true);
     bt.disabled = false;
-    if (ok){ $("#dlg").close(); toast("Sincronizado"); ligarSinc(); }
+    if (ok){ $("#dlg").close(); toast("Sincronizado"); $("#sinc").hidden = false; ligarSinc(); }
     else mostrarErro("erro", $("#status").textContent + ".");
   };
   const des = $("#desligar");
@@ -700,10 +778,11 @@ function abrirSinc(){
     if (!des.dataset.arm){ des.dataset.arm = 1; des.textContent = "Confirmar: desligar"; return; }
     if (sinc.token) try { google.accounts.oauth2.revoke(sinc.token, () => {}); } catch(_){}
     sinc = { clientId: sinc.clientId }; guardarSinc();
+    $("#sinc").hidden = true;
     $("#status").textContent = "Salvo neste navegador";
     $("#dlg").close(); toast("Sincronização desligada. Os dados continuam aqui e no Drive.");
   };
-  $("#dlg").showModal();
+  mostrarDlg();
 }
 
 async function iniciar(){
@@ -880,7 +959,7 @@ function rotuloSessao(p, dia){
 function painelPlano(){
   const cfg = planoCfg(), limite = (() => { const d = parseD(hojeISO()); d.setDate(d.getDate() + 13); return isoDe(d); })();
   const dias = planoEstudo().filter(d => d.dia <= limite);
-  return `<section class="panel" style="margin-top:26px">
+  return `<section class="panel mt">
     <div class="bar" style="margin-bottom:8px"><div><h3 style="margin:0">Plano de estudo</h3>
       <div class="need">Sugestão para os próximos 14 dias: até ${cfg.sessoes} sessões de ${cfg.minutos} min antes de cada prova.</div></div>
       <button class="ghost" data-acao="plano">Ajustar</button></div>
@@ -919,7 +998,7 @@ function abrirPlano(){
     await salvarConfig({ ...S.config, plano:{ dias, sessoes, minutos, antes } });
     $("#dlg").close(); toast("Salvo"); };
   $("#cancel").onclick = () => $("#dlg").close();
-  $("#dlg").showModal();
+  mostrarDlg();
 }
 
 // guia de quem está começando: aparece no Painel até existir matéria e grade
@@ -938,15 +1017,27 @@ function primeirosPassos(){
   </section>`;
 }
 
+// texto do prazo: hoje, amanhã ou em quantos dias
+const txtDias = data => { const real = diasAte(data), d = Math.max(0, real); return real < 0 ? "agora" : d === 0 ? "hoje" : d === 1 ? "amanhã" : d + " dias"; };
+// provas sem nota e eventos que ainda vão acontecer, do mais perto para o mais longe
+function proximosItens(){
+  return [
+    ...S.provas.filter(p => p.data && diasAte(p.data) >= 0 && num(p.nota) == null).map(p => ({ data:p.data, t:esc(p.titulo)+exTag(p), col:"provas", id:p.id,
+      tipo: p.tipo === "prova" ? "prova" : "entrega", cor:corDe(p.materiaId), sub:`${esc(nomeDe(p.materiaId))} · ${fmtData(p.data)}` })),
+    ...S.eventos.filter(e => e.data && diasAte(e.dataFim || e.data) >= 0).map(e => ({ data:e.data, t:esc(e.titulo)+exTag(e), col:"eventos", id:e.id, tipo:"evento", cor:"#8e8e93",
+      sub:`${e.semAula ? "Sem aula" : "Evento"} · ${periodo(e)}` })),
+  ].sort((a,b) => a.data.localeCompare(b.data));
+}
+const linhaProximo = p => `<div class="row" data-edit="${p.col}" data-id="${p.id}"><span class="ic" style="background:${esc(p.cor)}">${ICO[p.tipo]}</span>
+    <div class="grow"><div class="t">${p.t}</div><div class="m">${p.sub}</div></div>
+    <span class="dd ${diasAte(p.data) < 0 ? "sem" : classePrazo(p.data)}">${txtDias(p.data)}</span></div>`;
+const linkMateria = m => "#m/" + encodeURIComponent(m.id);
+
 function vPainel(){
   const hoje = new Date().getDay();
   const folgaHoje = semAula(hojeISO());
   const blocos = S.cronograma.filter(b => +b.dia === hoje && !(folgaHoje && b.tipo === "aula")).sort((a,b) => (a.inicio||"").localeCompare(b.inicio||""));
-  const proximas = [
-    ...S.provas.filter(p => p.data && diasAte(p.data) >= 0 && num(p.nota) == null).map(p => ({ data:p.data, t:esc(p.titulo)+exTag(p), col:"provas", id:p.id,
-      tipo: p.tipo === "prova" ? "prova" : "entrega", cor:corDe(p.materiaId), sub:`${esc(nomeDe(p.materiaId))} · ${fmtData(p.data)}` })),
-    ...S.eventos.filter(e => e.data && diasAte(e.dataFim || e.data) >= 0).map(e => ({ data:e.data, t:esc(e.titulo)+exTag(e), col:"eventos", id:e.id, tipo:"evento", cor:"#8e8e93", sub:`Evento · ${periodo(e)}` })),
-  ].sort((a,b) => a.data.localeCompare(b.data)).slice(0,6);
+  const proximas = proximosItens().slice(0, 5);
   // widgets do topo: o que vem agora e o compromisso mais perto
   const agora = new Date().toTimeString().slice(0,5);
   const prox = blocos.find(b => (b.fim || b.inicio || "") > agora), pc = proximas[0], dpc = pc ? Math.max(0, diasAte(pc.data)) : 0;
@@ -957,18 +1048,11 @@ function vPainel(){
     <div class="w ${!pc && !prox && !blocos.length ? "vazio" : ""}"><span class="k">${ICO[pc ? pc.tipo : "prova"]}Próximo prazo</span>
       ${pc ? `<div class="gr">${dpc === 0 ? "Hoje" : dpc}${dpc === 0 ? "" : `<i>${dpc === 1 ? "dia" : "dias"}</i>`}</div><p>${pc.t} · ${pc.sub.split(" · ")[0]}</p>` : `<b>Tudo em dia</b><p>Nada à frente</p>`}</div>
   </div>`;
-  const linhasMat = S.materias.map(m => {
-    const n = resumoNotas(m.id), f = resumoFaltas(m.id);
-    const pct = f.limite ? Math.min(100, f.total / f.limite * 100) : 0;
-    let need = "";
-    if (n.precisa != null && n.n) need = n.precisa > 10 ? `<span class="chip bad">média fora de alcance</span>` : n.precisa <= 0 ? `<span class="chip ok">já garantida</span>` : `precisa de <b class="num">${fmt(n.precisa)}</b> no restante`;
-    else need = textoExame(n);
-    return `<tr>
-      <td><span class="dot" style="background:${esc(m.cor)}"></span> ${esc(m.nome)}${exTag(m)}<div class="chips">${veredito(m).map(([c, t]) => `<span class="chip ${c}">${esc(t)}</span>`).join(" ")}</div></td>
-      <td data-l="Média atual">${chipMedia(n.media)}<div class="need">${need}</div></td>
-      <td data-l="Faltas / limite" style="min-width:140px"><span class="num">${f.total}${f.limite!=null?" / "+f.limite:""}</span> <span class="need">aulas</span>
-        ${f.limite!=null?`<div class="meter"><i style="width:${pct}%;background:${corFaltas(f)}"></i></div>`:""}</td>
-    </tr>`;
+  // situação: uma linha por matéria, com o veredito, a média e as faltas; toque abre a matéria
+  const linhasMat = S.materias.map(m => { const n = resumoNotas(m.id), f = resumoFaltas(m.id);
+    return `<a class="row" href="${linkMateria(m)}"><span class="dot" style="background:${esc(m.cor)}"></span>
+      <div class="grow"><div class="t">${esc(m.nome)}${exTag(m)}</div><div class="chips">${veredito(m).map(([c, t]) => `<span class="chip ${c}">${esc(t)}</span>`).join(" ")}</div></div>
+      <div class="dir">${chipMedia(n.media)}<span class="m num ${f.limite != null && f.restam <= 2 ? "txt-warn" : ""}">${f.total}${f.limite != null ? "/" + f.limite : ""} ${f.total === 1 && f.limite == null ? "falta" : "faltas"}</span></div></a>`;
   }).join("");
 
   return `${avisoExemplo()}
@@ -977,31 +1061,26 @@ function vPainel(){
   ${(() => { const l = lembreteHoras(); return l && l.dias <= 30 ? `<div class="notice"><span>Horas complementares: o prazo ${quandoHoras(l.dias)} e faltam anexar ${nHoras(l.h)} h.</span><a href="#horas">Ver horas</a></div>` : ""; })()}
   <div class="grid2">
     <section class="panel">
-      <div class="bar" style="margin-bottom:8px"><h3>${DIAS[hoje]}${folgaHoje ? ` <span class="chip folga">sem aula · ${esc(folgaHoje)}</span>` : ""}</h3><div class="filter"><button data-acao="faltei">Faltei hoje</button><button class="ghost" data-novo="cronograma" data-dia="${hoje}">+ Bloco</button></div></div>
+      <div class="bar" style="margin-bottom:8px"><h3>Aulas de hoje${folgaHoje ? ` <span class="chip folga">sem aula · ${esc(folgaHoje)}</span>` : ""}</h3><div class="filter"><button data-acao="faltei">Faltei hoje</button></div></div>
       ${blocos.length ? `<div class="list">${blocos.map(b => `
         <div class="row" data-edit="cronograma" data-id="${b.id}"><span class="cb" style="background:${esc(corDe(b.materiaId))}"></span>
-          <div class="grow"><div class="t">${esc(nomeDe(b.materiaId))}${exTag(b)}</div><div class="m">${esc(b.topico||rotTipo(b.tipo))}</div></div>
+          <div class="grow"><div class="t">${esc(nomeDe(b.materiaId))}${exTag(b)}</div><div class="m">${esc(b.topico||rotTipo(b.tipo))}${prox === b && (b.inicio || "") <= agora ? ' · <b style="color:var(--accent)">agora</b>' : ""}</div></div>
           <span class="hr">${esc(b.inicio||"")}<br>${esc(b.fim||"")}</span></div>`).join("")}</div>`
         : `<p class="empty">Nada marcado para hoje. Use o Cronograma para montar sua semana.</p>`}
     </section>
     <section class="panel">
-      <div class="bar" style="margin-bottom:8px"><h3>Próximos</h3><div class="filter">${FORA_DO_CLAUDE ? '<button class="ghost" data-acao="lembretes">Lembretes</button>' : ""}<button class="ghost" data-novo="provas">+ Prova</button></div></div>
-      ${proximas.length ? `<div class="list">${proximas.map(p => { const real = diasAte(p.data), d = Math.max(0, real); return `
-        <div class="row" data-edit="${p.col}" data-id="${p.id}"><span class="ic" style="background:${esc(p.cor)}">${ICO[p.tipo]}</span>
-          <div class="grow"><div class="t">${p.t}</div><div class="m">${p.sub}</div></div>
-          <span class="dd ${real < 0 ? "sem" : classePrazo(p.data)}">${real < 0 ? "agora" : d === 0 ? "hoje" : d === 1 ? "amanhã" : d + " dias"}</span></div>`; }).join("")}</div>`
-        : `<p class="empty">Nenhuma prova, entrega ou evento à frente.</p>`}
+      <div class="bar" style="margin-bottom:8px"><h3>Próximos</h3><a class="link" href="#cronograma">Cronograma</a></div>
+      ${proximas.length ? `<div class="list">${proximas.map(linhaProximo).join("")}</div>` : `<p class="empty">Nenhuma prova, entrega ou evento à frente.</p>`}
     </section>
   </div>
-  ${painelAnotacoes()}
-  ${painelTarefas()}
-  ${painelFoco()}
-  ${painelPlano()}
-  <section class="panel" style="margin-top:26px">
-    <div class="bar" style="margin-bottom:8px"><h3>Situação por matéria</h3><span class="need">Média mínima <b class="num">${fmt(S.config.mediaMin)}</b> · frequência mínima <b class="num">${S.config.freqMin}%</b> <button class="ghost" id="cfg">Ajustar</button></span></div>
-    ${S.materias.length ? `<div class="tbl-wrap empilha"><table><thead><tr><th>Matéria</th><th>Média atual</th><th>Faltas / limite</th></tr></thead><tbody>${linhasMat}</tbody></table></div>`
-      : `<p class="empty">Cadastre suas matérias primeiro. <button class="primary" data-novo="materias">+ Matéria</button></p>`}
-  </section>`;
+  <div class="grid2 mt">
+    ${painelParaFazer()}
+    ${painelFoco()}
+  </div>
+  ${S.materias.length ? `<section class="panel mt">
+    <div class="bar" style="margin-bottom:8px"><div><h3 style="margin:0">Situação por matéria</h3><div class="need">Média mínima <b class="num">${fmt(S.config.mediaMin)}</b> · frequência mínima <b class="num">${S.config.freqMin}%</b></div></div><a class="link" href="#provas">Notas</a></div>
+    <div class="list">${linhasMat}</div>
+  </section>` : ""}`;
 }
 
 const rotTipo = t => ({aula:"Aula",estudo:"Estudo",revisao:"Revisão",lista:"Lista de exercícios"}[t] || "Estudo");
@@ -1011,7 +1090,7 @@ let mesRef = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 const seletorVis = () => `<div class="seg" role="group" aria-label="Visão"><button data-vis="semana" aria-pressed="${visCron==="semana"}">Semana</button><button data-vis="mes" aria-pressed="${visCron==="mes"}">Mês</button></div>`;
 const temAgenda = () => S.provas.some(p => p.data && diasAte(p.data) >= 0) || S.eventos.some(e => e.data && diasAte(e.dataFim || e.data) >= 0)
   || S.tarefas.some(t => !t.feita && t.data && diasAte(t.data) >= 0);
-const botaoAgenda = () => FORA_DO_CLAUDE && temAgenda() ? '<button data-acao="agenda">Enviar para a agenda</button>' : "";
+const botaoAgenda = () => FORA_DO_CLAUDE && temAgenda() ? '<button class="ghost" data-acao="agenda">Enviar para a agenda</button>' : "";
 // provas, entregas e eventos de um dia
 function itensDoDia(iso){
   return [
@@ -1058,7 +1137,7 @@ function abrirPeriodo(){
     if (aulasIni && aulasFim && aulasFim < aulasIni){ mostrarErro("a_fim", "O fim das aulas precisa ser depois do início."); return; }
     await salvarConfig({ ...S.config, aulasIni, aulasFim });
     $("#dlg").close(); toast("Salvo"); };
-  $("#dlg").showModal();
+  mostrarDlg();
 }
 function vMes(){
   const y = mesRef.getFullYear(), m = mesRef.getMonth(), hoje = hojeISO();
@@ -1079,7 +1158,7 @@ function vMes(){
   return `${avisoExemplo()}
   <div class="bar"><div class="mesnav"><h2>${mesRef.toLocaleDateString("pt-BR",{month:"long",year:"numeric"}).replace(/^./, c => c.toUpperCase())}</h2>
       <button data-mes="-1" aria-label="Mês anterior">‹</button><button data-mes="0">Hoje</button><button data-mes="1" aria-label="Próximo mês">›</button></div>
-    <div class="filter">${seletorVis()}${botaoAgenda()}<button data-acao="periodo">Feriados e período</button><button class="primary" data-novo="eventos">+ Evento</button></div></div>
+    <div class="filter">${seletorVis()}${botaoAgenda()}<button class="ghost" data-acao="periodo">Feriados e período</button></div></div>
   <div class="mes">${DIAS_CURTO.map(d => `<div class="mh">${d}</div>`).join("")}${celulas}</div>
   <div class="leg"><span><i style="background:var(--accent)"></i>Prova</span><span><i style="border-color:var(--accent)"></i>Entrega</span><span><i style="background:var(--surface-2);border-color:var(--line)"></i>Evento</span><span><i class="leg-folga"></i>Sem aula</span><span>Toque no número do dia para criar um evento.</span></div>
   <section class="panel"><h3>Neste mês</h3>${lista.length ? `<div class="list">${lista.map(it => `
@@ -1124,60 +1203,122 @@ async function imagemHorario(){
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   toast("Imagem do horário baixada");
 }
+// dia escolhido na faixa da semana (celular); começa em hoje
+let diaCron = hojeISO();
 function vCronograma(){
   if (visCron === "mes") return vMes();
-  const hoje = new Date().getDay();
-  const ordem = [1,2,3,4,5,6,0];
-  const horas = S.cronograma.filter(b => b.tipo !== "aula").reduce((a,b) => {
-    if (!b.inicio || !b.fim) return a; const [h1,m1]=b.inicio.split(":").map(Number), [h2,m2]=b.fim.split(":").map(Number);
-    return a + Math.max(0,(h2*60+m2)-(h1*60+m1)); },0) / 60;
-  return `${avisoExemplo()}
-  <div class="bar"><div><div class="need">Estudo planejado: <b class="num">${fmt(horas)} h</b> por semana (sem contar aulas)</div></div>
-    <div class="filter">${seletorVis()}<button data-acao="periodo">Feriados e período</button><button data-acao="imgHorario">Compartilhar horário</button><button class="primary" data-novo="cronograma">+ Bloco</button></div></div>
-  <div class="week">${ordem.map(d => {
+  const hoje = new Date().getDay(), hj = hojeISO();
+  const ordem = [1,2,3,4,5,6,0], datas = ordem.map(dataNaSemana);
+  if (!datas.includes(diaCron)) diaCron = hj;
+  // celular: faixa com os 7 dias e, embaixo, a lista do dia escolhido
+  const tira = `<div class="tira" role="group" aria-label="Dias da semana">${ordem.map((d, i) => { const iso = datas[i], n = parseD(iso).getDate();
+    const tem = itensDoDia(iso).some(x => x.tipo !== "folga");
+    return `<button data-diacron="${iso}" aria-pressed="${iso === diaCron}" class="${iso === hj ? "hj" : ""}" aria-label="${DIAS[d]}, ${n}${iso === hj ? ", hoje" : ""}${tem ? ", tem prova ou evento" : ""}"><small>${DIAS_CURTO[d]}</small><b>${n}</b><i class="${tem ? "tem" : ""}"></i></button>`; }).join("")}</div>`;
+  const dSel = parseD(diaCron), wd = dSel.getDay(), folga = semAula(diaCron);
+  const ICO_DIA = { prova:ICO.prova, entrega:ICO.entrega, evento:ICO.evento, folga:ICO.evento };
+  const COR_DIA = { prova:"var(--accent-fill)", entrega:"var(--accent-fill)", evento:"#8e8e93", folga:"#e08a00" };
+  const linhasDia = [
+    ...itensDoDia(diaCron).map(it => `<div class="row" data-edit="${it.col}" data-id="${it.id}"><span class="ic" style="background:${COR_DIA[it.tipo]}">${ICO_DIA[it.tipo]}</span>
+      <div class="grow"><div class="t">${esc(it.t)}</div><div class="m">${ROT_ITEM[it.tipo]}${it.sub ? " · " + esc(it.sub) : ""}</div></div></div>`),
+    ...S.cronograma.filter(b => +b.dia === wd).sort((a,b) => (a.inicio||"").localeCompare(b.inicio||"")).map(b => { const cancel = folga && b.tipo === "aula";
+      return `<div class="row ${cancel ? "cancel" : ""}" data-edit="cronograma" data-id="${b.id}"><span class="cb" style="background:${esc(corDe(b.materiaId))}"></span>
+      <div class="grow"><div class="t">${esc(nomeDe(b.materiaId))}${exTag(b)}</div><div class="m">${rotTipo(b.tipo)}${b.topico ? " · " + esc(b.topico) : ""}${cancel ? " · sem aula" : ""}</div></div>
+      <span class="hr">${esc(b.inicio||"")}<br>${esc(b.fim||"")}</span></div>`; })];
+  const titDia = `${diaCron === hj ? "Hoje" : DIAS[wd]}, ${dSel.getDate()} de ${dSel.toLocaleDateString("pt-BR",{month:"long"})}`;
+  const dia = `<section class="panel"><div class="bar" style="margin-bottom:8px"><h3 style="margin:0">${titDia}</h3><button class="ghost" data-novo="cronograma" data-dia="${wd}">+ Neste dia</button></div>
+    ${folga ? `<p class="need"><span class="chip folga">Sem aula · ${esc(folga)}</span></p>` : ""}
+    ${linhasDia.length ? `<div class="list">${linhasDia.join("")}</div>` : '<p class="empty">Dia livre.</p>'}</section>`;
+  // telas largas: a semana inteira lado a lado
+  const grade = `<div class="week">${ordem.map(d => {
     const bl = S.cronograma.filter(b => +b.dia === d).sort((a,b) => (a.inicio||"").localeCompare(b.inicio||""));
     const dt = dataNaSemana(d), folga = semAula(dt);
     return `<div class="day ${d===hoje?"today":""}"><h3><span>${DIAS[d]} <span class="need num">${parseD(dt).getDate()}/${parseD(dt).getMonth()+1}</span></span><button class="ghost" data-novo="cronograma" data-dia="${d}" aria-label="Adicionar em ${DIAS[d]}">+</button></h3>
       ${folga ? `<span class="chip folga">Sem aula · ${esc(folga)}</span>` : ""}
+      ${itensDoDia(dt).filter(it => it.tipo !== "folga").map(it => `<button class="mi mi-${it.tipo}" data-edit="${it.col}" data-id="${it.id}" title="${esc(ROT_ITEM[it.tipo]+": "+it.t)}"><span class="mt">${esc(it.t)}</span></button>`).join("")}
       ${bl.map(b => `<button class="blk ${folga && b.tipo === "aula" ? "cancelada" : ""}" style="--c:${esc(corDe(b.materiaId))}" data-edit="cronograma" data-id="${b.id}">
         <div class="h">${esc(b.inicio||"")}–${esc(b.fim||"")} · ${rotTipo(b.tipo)}</div>
         <div class="n">${esc(nomeDe(b.materiaId))}${exTag(b)}</div>${b.topico?`<div class="p">${esc(b.topico)}</div>`:""}</button>`).join("") || '<span class="need">livre</span>'}
     </div>`; }).join("")}</div>`;
+  return `${avisoExemplo()}
+  <div class="bar">${seletorVis()}<div class="filter"><button class="ghost" data-acao="imgHorario">Compartilhar horário</button>${botaoAgenda()}</div></div>
+  <div class="so-cel">${tira}${dia}</div>
+  <div class="so-largo">${grade}</div>
+  ${blocoEstudoSemana()}
+  ${painelPlano()}
+  ${blocoProximasDatas()}`;
+}
+// estudo da semana: o que está na grade (blocos de estudo) e o que foi feito com o cronômetro, por matéria
+function blocoEstudoSemana(){
+  const plan = minutosPlanejados(), feito = Object.fromEntries(minutosSemana());
+  const ms = S.materias.filter(m => plan[m.id] || feito[m.id]);
+  const tp = ms.reduce((a, m) => a + (plan[m.id] || 0), 0), tf = ms.reduce((a, m) => a + (feito[m.id] || 0), 0);
+  return `<section class="panel mt"><div class="bar" style="margin-bottom:8px"><div><h3 style="margin:0">Estudo da semana</h3>
+      <div class="need">${tp ? `<b class="num">${horasMin(tp)}</b> planejadas na grade` : "Nenhum bloco de estudo na grade"} · <b class="num">${horasMin(tf)}</b> feitas com o cronômetro</div></div></div>
+    ${ms.length ? `<div class="list">${ms.map(m => { const p = plan[m.id] || 0, f = feito[m.id] || 0;
+      return `<div class="row pl"><span class="t"><span class="dot" style="background:${esc(m.cor)}"></span> ${esc(m.nome)}</span>
+        <div class="meter"><i style="width:${p ? Math.min(100, f / p * 100) : 100}%;background:${esc(m.cor)}"></i></div>
+        <span class="m num">${horasMin(f)}${p ? " de " + horasMin(p) : ""}</span></div>`; }).join("")}</div>`
+      : '<p class="empty">Crie blocos de estudo na grade (botão +, Aula ou estudo) e use o cronômetro do Hoje.</p>'}
+  </section>`;
+}
+function blocoProximasDatas(){
+  const l = proximosItens().slice(0, 6);
+  if (!l.length) return "";
+  return `<section class="panel mt"><div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Próximas datas</h3><button class="ghost" data-vis="mes">Ver no mês</button></div>
+    <div class="list">${l.map(p => { const d = parseD(p.data);
+      return `<div class="row" data-edit="${p.col}" data-id="${p.id}"><div class="count"><b>${d.getDate()}</b>${d.toLocaleDateString("pt-BR",{month:"short"}).replace(".","")}</div>
+        <div class="grow"><div class="t">${p.t}</div><div class="m">${p.col === "provas" ? p.sub.split(" · ")[0] : p.sub}</div></div>
+        <span class="dd ${classePrazo(p.data)}">${txtDias(p.data)}</span></div>`; }).join("")}</div></section>`;
 }
 
 let filtroProvas = "", modoProvas = "reais";
+// matérias abertas na lista de notas (continuam abertas quando a tela é redesenhada)
+const abertasProvas = new Set();
 const seletorModo = () => `<div class="seg cheia" role="group" aria-label="Modo"><button data-modo="reais" aria-pressed="${modoProvas==="reais"}">Notas reais</button><button data-modo="sim" aria-pressed="${modoProvas==="sim"}">Simulação</button></div>`;
+// uma avaliação dentro da matéria: nome, tipo, data, peso e a nota (ou o aviso de lançar)
+function linhaAv(p){
+  const n = num(p.nota), mx = num(p.notaMax) || 10;
+  return `<div class="row"><div class="grow"><div class="t">${esc(p.titulo)}${exTag(p)} <span class="chip">${rotProva(p.tipo)}</span></div>
+      <div class="m">${fmtData(p.data)} · peso ${fmt(num(p.peso) ?? 1)}${p.conteudo ? " · " + esc(p.conteudo) : ""}</div></div>
+    ${n != null ? `<span class="big">${fmt(n)}<span class="need">/${fmt(mx)}</span></span>` : p.data && diasAte(p.data) < 0 ? '<span class="chip warn">lançar nota</span>' : p.data ? `<span class="dd ${classePrazo(p.data)}">${txtDias(p.data)}</span>` : ""}
+    <button class="ghost" data-edit="provas" data-id="${p.id}">Editar</button></div>`;
+}
 function vProvas(){
   if (modoProvas === "sim") return vSimulacao();
-  const lista = S.provas.filter(p => !filtroProvas || p.materiaId === filtroProvas)
-    .sort((a,b) => (a.data||"9").localeCompare(b.data||"9"));
-  const futuras = lista.filter(p => num(p.nota) == null), feitas = lista.filter(p => num(p.nota) != null).reverse();
-  const linha = p => { const n = num(p.nota), mx = num(p.notaMax)||10;
-    return `<div class="row"><span class="dot" style="background:${esc(corDe(p.materiaId))}"></span>
-      <div class="grow"><div class="t">${esc(p.titulo)}${exTag(p)} <span class="chip">${rotProva(p.tipo)}</span></div>
-        <div class="m">${esc(nomeDe(p.materiaId))} · ${fmtData(p.data)} · peso ${fmt(num(p.peso)??1)}${p.conteudo?" · "+esc(p.conteudo):""}</div></div>
-      ${n!=null?`<span class="big">${fmt(n)}<span class="need">/${fmt(mx)}</span></span>`:(p.data&&diasAte(p.data)<0?'<span class="chip warn">lançar nota</span>':"")}
-      <button class="ghost" data-edit="provas" data-id="${p.id}">Editar</button></div>`; };
-  const cards = S.materias.filter(m => !filtroProvas || m.id === filtroProvas).map(m => { const r = resumoNotas(m.id);
-    // uma linha por matéria: nome e o que falta embaixo, média à direita
-    const sub = !r.n ? "nenhuma avaliação cadastrada"
-      : r.precisa != null ? (r.precisa > 10 ? "média fora de alcance" : r.precisa <= 0 ? "média já garantida" : `precisa de <b class="num">${fmt(r.precisa)}</b> no que falta`)
-      : textoExame(r) || (r.media >= S.config.mediaMin ? "aprovada por nota" : "");
-    return `<div class="row"><span class="dot" style="background:${esc(m.cor)}"></span>
-      <div class="grow"><div class="t">${esc(m.nome)}</div>${sub ? `<div class="m">${sub}</div>` : ""}</div>${chipMedia(r.media)}</div>`; }).join("");
+  const futuras = S.provas.filter(p => p.data && diasAte(p.data) >= 0 && num(p.nota) == null).sort((a,b) => a.data.localeCompare(b.data));
+  const prox = futuras.slice(0, 5).map(p => ({ data:p.data, t:esc(p.titulo)+exTag(p), col:"provas", id:p.id, tipo: p.tipo === "prova" ? "prova" : "entrega", cor:corDe(p.materiaId),
+    sub:`${esc(nomeDe(p.materiaId))} · ${fmtData(p.data)} · peso ${fmt(num(p.peso) ?? 1)}` }));
+  const acc = S.materias.map(m => {
+    const its = S.provas.filter(p => p.materiaId === m.id).sort((a,b) => (a.data||"9").localeCompare(b.data||"9")), r = calcNotas(its);
+    const com = its.filter(p => num(p.nota) != null).length;
+    const frase = !r.n ? "" : r.precisa != null ? (r.media == null ? "Sem notas ainda." : r.precisa > 10 ? `Não dá mais para chegar em ${fmt(S.config.mediaMin)} só com as provas.`
+        : r.precisa <= 0 ? `Média ${fmt(S.config.mediaMin)} garantida, mesmo tirando 0 no que falta.` : `Para fechar com ${fmt(S.config.mediaMin)}, precisa de <b class="num">${fmt(r.precisa)}</b> no que falta.`)
+      : textoExame(r) || (r.media >= S.config.mediaMin ? "Aprovada por nota." : "");
+    return `<details class="acc" data-acc="${m.id}" ${abertasProvas.has(m.id) ? "open" : ""}>
+      <summary><span class="dot" style="background:${esc(m.cor)}"></span>
+        <span class="grow"><span class="t" style="display:block">${esc(m.nome)}${exTag(m)}</span>
+          <span class="chips">${veredito(m).map(([c, t]) => `<span class="chip ${c}">${esc(t)}</span>`).join("")}<span class="m">${its.length ? `${com} de ${its.length} ${its.length === 1 ? "nota" : "notas"}` : ""}</span></span></span>
+        ${chipMedia(r.media)}</summary>
+      <div class="acc-corpo">
+        ${its.length ? `<div class="list">${its.map(linhaAv).join("")}</div>` : '<p class="empty">Nenhuma avaliação cadastrada.</p>'}
+        ${frase ? `<p class="need" style="margin:0">${frase}</p>` : ""}
+        ${graficoEvolucao(m)}
+        <div class="filter"><button class="ghost" data-novo="provas" data-mat="${m.id}">+ Avaliação</button>${its.length ? `<button class="ghost" data-modo="sim" data-fprova="${m.id}">Simular notas</button>` : ""}</div>
+      </div></details>`; }).join("");
   return `${avisoExemplo()}
+  <p class="need intro">Média para passar: <b class="num">${fmt(S.config.mediaMin)}</b> · exame: <b class="num">${fmt(num(S.config.exameMedia) ?? 5)}</b></p>
   ${seletorModo()}
-  <div class="bar" style="margin-top:12px">
-    <div class="filter"><label class="label" for="fProva">Matéria</label><select id="fProva"><option value="">Todas</option>${S.materias.map(m=>`<option value="${m.id}" ${m.id===filtroProvas?"selected":""}>${esc(m.nome)}</option>`).join("")}</select>
-    ${botaoAgenda()}
-    <button class="primary" data-novo="provas">+ Prova ou trabalho</button></div></div>
-  ${cards?`<section class="panel" style="margin-bottom:26px"><h3>Médias</h3><div class="list">${cards}</div></section>`:""}
-  <div class="grid2">
-    <section class="panel"><h3>A fazer / sem nota</h3>${futuras.length?`<div class="list">${futuras.map(linha).join("")}</div>`:'<p class="empty">Nada pendente.</p>'}</section>
-    <section class="panel"><h3>Com nota</h3>${feitas.length?`<div class="list">${feitas.map(linha).join("")}</div>`:'<p class="empty">Quando lançar uma nota, ela aparece aqui.</p>'}</section>
-  </div>
-  ${blocoEvolucao()}`;
+  <section class="panel mt">
+    <div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Próximas avaliações</h3>${botaoAgenda()}</div>
+    ${prox.length ? `<div class="list">${prox.map(linhaProximo).join("")}</div>` : '<p class="empty">Nenhuma prova ou trabalho à frente.</p>'}
+  </section>
+  <section class="panel mt">
+    <div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Notas por matéria</h3></div>
+    ${acc || '<p class="empty">Cadastre suas matérias primeiro (botão +, Matéria).</p>'}
+    <div class="dica" id="dica" hidden></div>
+  </section>`;
 }
+$("#view").addEventListener("toggle", e => { const d = e.target; if (d.dataset?.acc) d.open ? abertasProvas.add(d.dataset.acc) : abertasProvas.delete(d.dataset.acc); }, true);
 
 /* ---------- gráfico da evolução da média ---------- */
 // Um gráfico pequeno por matéria: a média depois de cada avaliação com nota (em ordem de data),
@@ -1210,13 +1351,6 @@ function graficoEvolucao(m){
         <circle class="alvo" cx="${x(i)}" cy="${y(q.media)}" r="16" tabindex="0" data-dica="${esc(`${q.p.titulo}: nota ${fmt(q.nota)} · média ${fmt(q.media)}`)}"/>`).join("")}
     </svg></figure>`;
 }
-function blocoEvolucao(){
-  const ms = S.materias.filter(m => !filtroProvas || m.id === filtroProvas), graf = ms.map(graficoEvolucao).filter(Boolean);
-  if (!graf.length) return "";
-  return `<section class="panel" style="margin-top:18px"><h3>Evolução da média</h3>
-    <p class="need" style="margin-top:-6px">Média da matéria depois de cada avaliação com nota. A linha tracejada é a média mínima. Toque num ponto para ver os números.</p>
-    <div class="evols">${graf.join("")}</div><div class="dica" id="dica" hidden></div></section>`;
-}
 // dica ao passar o mouse ou tocar num ponto do gráfico
 function mostrarDica(alvo){
   const d = $("#dica"); if (!d) return;
@@ -1235,17 +1369,27 @@ const rotProva = t => ({prova:"Prova",trabalho:"Trabalho",lista:"Lista",seminari
 
 function vFaltas(){
   const lista = [...S.faltas].sort((a,b) => (b.data||"").localeCompare(a.data||""));
+  // quem tem aula hoje, para lembrar embaixo do botão "Faltei hoje"
+  const folga = semAula(hojeISO()), dia = new Date().getDay();
+  const hojeTem = [...new Set(S.cronograma.filter(b => +b.dia === dia && b.tipo === "aula" && mat(b.materiaId)).map(b => nomeDe(b.materiaId)))];
+  const legenda = folga ? `Hoje não tem aula · ${esc(folga)}` : hojeTem.length ? `Hoje tem ${esc(hojeTem.length > 1 ? hojeTem.slice(0, -1).join(", ") + " e " + hojeTem[hojeTem.length - 1] : hojeTem[0])}.` : "Nenhuma aula hoje na grade.";
+  const linhas = S.materias.map(m => { const f = resumoFaltas(m.id);
+    const pct = f.limite ? Math.min(100, f.total / f.limite * 100) : 0;
+    const aviso = f.limite == null ? "Informe o total de aulas na matéria para ver o limite."
+      : f.restam > 0 ? `Ainda pode faltar ${f.restam} aula${f.restam > 1 ? "s" : ""}` : f.restam === 0 ? "No limite: não pode mais faltar" : `Passou do limite em ${-f.restam} aula${f.restam < -1 ? "s" : ""}`;
+    const cls = f.limite == null ? "" : f.restam < 0 ? "txt-bad" : f.restam <= 2 ? "txt-warn" : "";
+    return `<div class="row"><span class="dot" style="background:${esc(m.cor)}"></span>
+      <div class="grow"><div class="lin"><span class="t">${esc(m.nome)}${exTag(m)}</span><span class="m num" style="white-space:nowrap"><b class="big" style="font-size:1.0625rem;color:var(--fg)">${f.total}</b>${f.limite != null ? ` de ${f.limite}` : ` aula${f.total === 1 ? "" : "s"}`}</span></div>
+        ${f.limite != null ? `<div class="meter"><i style="width:${pct}%;background:${corFaltas(f)}"></i></div>` : ""}
+        <div class="m ${cls}" style="margin-top:4px">${aviso}${f.just ? ` · ${f.just} justificada${f.just > 1 ? "s" : ""}, fora do limite` : ""}</div></div>
+      <button class="mais" data-novo="faltas" data-mat="${m.id}" aria-label="Registrar falta em ${esc(m.nome)}">+</button></div>`; }).join("");
   return `${avisoExemplo()}
-  <div class="bar"><span class="need">Falta justificada não conta no limite.</span><button class="primary" data-novo="faltas">+ Registrar falta</button></div>
-  <div class="cards" style="margin-bottom:26px">${S.materias.map(m => { const f = resumoFaltas(m.id);
-    const pct = f.limite ? Math.min(100, f.total/f.limite*100) : 0;
-    return `<div class="card" style="--c:${esc(m.cor)}"><div class="t" style="font-weight:600">${esc(m.nome)}</div>
-      <div><span class="big">${f.total}</span> <span class="need">${f.limite!=null?`de ${f.limite} aulas permitidas`:"aulas (informe o total de aulas na matéria)"}</span></div>
-      ${f.limite!=null?`<div class="meter"><i style="width:${pct}%;background:${corFaltas(f)}"></i></div>
-      <div class="need">${f.restam>0?`Ainda pode faltar <b>${f.restam}</b> aula${f.restam>1?"s":""}`:f.restam===0?'<span class="chip warn">No limite</span>':'<span class="chip bad">Passou do limite</span>'}</div>`:""}
-      ${f.just?`<div class="need">Mais ${f.just} aula${f.just>1?"s":""} com falta justificada, fora do limite</div>`:""}
-    </div>`; }).join("") || '<p class="empty">Cadastre matérias para acompanhar o limite de faltas.</p>'}</div>
-  <section class="panel"><div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Histórico</h3>
+  <p class="need intro">Frequência mínima <b class="num">${S.config.freqMin}%</b> · falta justificada não conta no limite</p>
+  <button class="primary grande" data-acao="faltei">Faltei hoje</button>
+  <p class="need" style="text-align:center;margin:8px 4px 0">${legenda}</p>
+  <section class="panel mt"><div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Por matéria</h3></div>
+    ${linhas ? `<div class="list">${linhas}</div>` : '<p class="empty">Cadastre matérias para acompanhar o limite de faltas.</p>'}</section>
+  <section class="panel mt"><div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Histórico</h3>
       ${lista.length > HIST_FALTAS ? `<button class="ghost" data-acao="todasFaltas">Ver todas (${lista.length})</button>` : ""}</div>
     ${lista.length?`<div class="list">${lista.slice(0, HIST_FALTAS).map(linhaFalta).join("")}</div>`:'<p class="empty">Nenhuma falta registrada. Continue assim.</p>'}</section>`;
 }
@@ -1274,34 +1418,80 @@ function abrirTodasFaltas(filtro = ""){
   // "Editar" dentro da lista: fecha esta janela e abre o formulário da falta
   $("#tf_lista").onclick = e => { const b = e.target.closest("[data-edit]"); if (!b) return; $("#dlg").close(); abrirForm("faltas", b.dataset.id); };
   desenhar();
-  $("#dlg").showModal();
+  mostrarDlg();
 }
 
+const clsMedia = media => media == null ? "" : media >= S.config.mediaMin ? "ok" : media >= S.config.mediaMin - 1 ? "warn" : "bad";
+const clsFaltas = f => f.limite == null ? "" : f.total > f.limite ? "bad" : f.restam <= 2 ? "warn" : "";
+// os três quadrinhos de uma matéria: média, faltas e tarefas a fazer
+function tilesMateria(m){
+  const n = resumoNotas(m.id), f = resumoFaltas(m.id), pend = S.tarefas.filter(t => t.materiaId === m.id && !t.feita).length;
+  return `<div class="tiles"><a class="tile" href="#provas"><small>Média</small><b class="${clsMedia(n.media)}">${fmt(n.media)}</b></a>
+    <a class="tile" href="#faltas"><small>Faltas</small><b class="${clsFaltas(f)}">${f.total}${f.limite != null ? `<i>/${f.limite}</i>` : ""}</b></a>
+    <a class="tile" href="${linkMateria(m)}"><small>Tarefas</small><b>${pend}<i> a fazer</i></b></a></div>`;
+}
+const chipsVeredito = m => `<div class="chips">${veredito(m).map(([c, t]) => `<span class="chip ${c}">${esc(t)}</span>`).join("")}</div>`;
+function cartaoMateria(m){
+  const ts = ordemTarefas(S.tarefas.filter(t => t.materiaId === m.id && !t.feita));
+  const prox = S.provas.filter(p => p.materiaId === m.id && p.data && diasAte(p.data) >= 0 && num(p.nota) == null).sort((a,b) => a.data.localeCompare(b.data))[0];
+  const nAn = S.anotacoes.filter(a => a.materiaId === m.id).length + (m.anotacoes ? 1 : 0), nLk = (m.links || []).filter(l => linkSeguro(l.url)).length;
+  const info = [prox ? `Próxima: ${esc(prox.titulo)}, ${fmtData(prox.data)}` : "", nAn ? `${nAn} ${nAn > 1 ? "anotações" : "anotação"}` : "", nLk ? `${nLk} ${nLk > 1 ? "links" : "link"}` : ""].filter(Boolean).join(" · ");
+  return `<div class="card">
+    <a class="card-top" href="${linkMateria(m)}"><span class="dot" style="background:${esc(m.cor)}"></span><span class="grow"><span class="t" style="font-weight:600;display:block;overflow-wrap:anywhere">${esc(m.nome)}${exTag(m)}</span>${m.professor ? `<span class="need">${esc(m.professor)}</span>` : ""}</span><span class="chev"></span></a>
+    ${tilesMateria(m)}
+    ${chipsVeredito(m)}
+    ${info ? `<div class="need">${info}</div>` : ""}
+    ${ts.length ? `<div class="list">${ts.slice(0, 3).map(t => linhaTarefa(t, false)).join("")}</div>${ts.length > 3 ? `<a class="link" href="${linkMateria(m)}">E mais ${ts.length - 3}</a>` : ""}` : ""}
+  </div>`;
+}
 function vMaterias(){
   return `${avisoExemplo()}
-  <div class="bar"><span></span><button class="primary" data-novo="materias">+ Matéria</button></div>
-  <div class="cards">${S.materias.map(m => { const n = resumoNotas(m.id), f = resumoFaltas(m.id);
-    return `<div class="card" style="--c:${esc(m.cor)}">
-      <div class="bar" style="margin:0"><div style="min-width:0"><div class="t" style="font-weight:600;overflow-wrap:anywhere">${esc(m.nome)}${exTag(m)}</div><div class="need">${esc(m.professor||"")}</div></div>
-        <button class="ghost" data-edit="materias" data-id="${m.id}">Editar</button></div>
-      <div class="stats"><div class="stat"><div class="label">Média</div><div class="v">${fmt(n.media)}</div></div>
-        <div class="stat"><div class="label">Faltas</div><div class="v">${f.total}${f.limite!=null?`<span class="need">/${f.limite}</span>`:""}</div></div>
-        <div class="stat"><div class="label">Aulas</div><div class="v">${num(m.cargaHoraria)??"—"}</div></div></div>
-      ${blocoTarefas(m)}
-      ${blocoAnotacoesMat(m)}
-      ${blocoNotas(m)}
-    </div>`; }).join("") || '<p class="empty">Comece cadastrando as matérias do semestre.</p>'}</div>
+  <div class="cards">${S.materias.map(cartaoMateria).join("") || '<p class="empty">Comece cadastrando as matérias do semestre: botão +, Matéria.</p>'}</div>
+  <section class="panel mt"><div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Anotações</h3><button class="ghost" data-novo="anotacoes">+ Anotação</button></div>
+    <div class="list"><button type="button" class="row anot" data-acao="anotacoes"><span class="grow">Todas as anotações</span><span class="m num">${S.anotacoes.length}</span><span class="chev"></span></button></div></section>
   ${blocoHistorico()}`;
+}
+// tela de uma matéria (#m/código): tudo dela num lugar só
+function vMateria(id){
+  const m = mat(id);
+  if (!m) return '<p class="empty">Matéria não encontrada. <a class="link" href="#materias">Voltar para Matérias</a></p>';
+  const its = S.provas.filter(p => p.materiaId === m.id).sort((a,b) => (a.data||"9").localeCompare(b.data||"9"));
+  const ts = ordemTarefas(S.tarefas.filter(t => t.materiaId === m.id)), feitas = ts.filter(t => t.feita).length;
+  const an = ordemAnot(S.anotacoes.filter(a => a.materiaId === m.id));
+  const links = (m.links || []).filter(l => linkSeguro(l.url));
+  const fl = S.faltas.filter(f => f.materiaId === m.id).sort((a,b) => (b.data||"").localeCompare(a.data||""));
+  const sec = (tit, botao, corpo) => `<section class="panel mt"><div class="bar" style="margin-bottom:8px"><h3 style="margin:0">${tit}</h3>${botao}</div>${corpo}</section>`;
+  return `<div class="bar" style="margin:-6px 0 4px"><a class="voltar" href="#materias"><span class="chev esq"></span>Matérias</a><button class="ghost" data-edit="materias" data-id="${m.id}">Editar</button></div>
+  <p class="need intro">${[m.professor ? esc(m.professor) : "", num(m.cargaHoraria) != null ? `${num(m.cargaHoraria)} aulas no semestre` : ""].filter(Boolean).join(" · ") || "&nbsp;"}</p>
+  <div class="card">${tilesMateria(m)}${chipsVeredito(m)}</div>
+  ${sec("Avaliações", `<button class="ghost" data-novo="provas" data-mat="${m.id}">+ Avaliação</button>`, its.length ? `<div class="list">${its.map(linhaAv).join("")}</div>` : '<p class="empty">Nenhuma prova ou trabalho ainda.</p>')}
+  ${sec(`Tarefas${ts.length ? ` <span class="need">· ${feitas} de ${ts.length} feitas</span>` : ""}`, `<button class="ghost" data-novo="tarefas" data-mat="${m.id}">+ Tarefa</button>`, ts.length ? `<div class="list">${ts.map(t => linhaTarefa(t, false)).join("")}</div>` : '<p class="empty">Nenhuma tarefa.</p>')}
+  ${sec("Anotações", `<button class="ghost" data-novo="anotacoes" data-mat="${m.id}">+ Anotação</button>`, an.length ? `<div class="list">${an.map(a => linhaAnot(a, false)).join("")}</div>` : '<p class="empty">Nenhuma anotação.</p>')}
+  ${sec("Links e observações", `<button class="ghost" data-acao="notas" data-id="${m.id}">${links.length || m.anotacoes ? "Editar" : "+ Adicionar"}</button>`,
+    links.length || m.anotacoes ? `<div class="notas" style="border:0;margin:0;padding:12px 0">${links.length ? `<div class="links">${links.map(l => `<a href="${esc(linkSeguro(l.url))}" target="_blank" rel="noopener noreferrer">${esc(nomeLink(l))}</a>`).join("")}</div>` : ""}${m.anotacoes ? `<div class="nota-txt">${esc(m.anotacoes)}</div>` : ""}</div>`
+      : '<p class="empty">Moodle, slides, combinados com o professor…</p>')}
+  ${sec("Faltas", `<button class="ghost" data-novo="faltas" data-mat="${m.id}">+ Falta</button>`, fl.length ? `<div class="list">${fl.slice(0, HIST_FALTAS).map(linhaFalta).join("")}</div>${fl.length > HIST_FALTAS ? `<button class="ghost" data-acao="todasFaltas" data-mat="${m.id}">Ver todas (${fl.length})</button>` : ""}` : '<p class="empty">Nenhuma falta. Continue assim.</p>')}`;
 }
 
 /* ---------- cronômetro de estudo (Pomodoro) ---------- */
-// 25 min de estudo e 5 de pausa. O estado do cronômetro fica só neste aparelho (localStorage),
+// 25 ou 50 min de estudo e 5 ou 10 de pausa. O estado do cronômetro fica só neste aparelho (localStorage),
 // guardando a hora em que a fase acaba: assim ele continua certo mesmo se a página recarregar.
 // Cada estudo terminado vira um item em "sessoes" (entra no backup e na sincronização).
 const FOCO_EST = 25, FOCO_PAUSA = 5, LS_FOCO = "meu-semestre-foco";
 let foco = {}; try { foco = JSON.parse(localStorage.getItem(LS_FOCO)) || {}; } catch(e){}
 const guardarFoco = () => { try { localStorage.setItem(LS_FOCO, JSON.stringify(foco)); } catch(e){} };
 let somCtx = null;
+// duração escolhida (25 ou 50 min); a pausa é de 5 ou 10 min
+const durFoco = () => foco.durPadrao === 50 ? 50 : FOCO_EST;
+const pausaDe = d => d >= 50 ? 10 : FOCO_PAUSA;
+const minDe = h => { const [a, b] = String(h).split(":").map(Number); return a * 60 + b; };
+// minutos de estudo por semana que estão na grade (blocos que não são aula), por matéria
+function minutosPlanejados(){
+  const out = {};
+  S.cronograma.filter(b => b.tipo !== "aula" && b.inicio && b.fim && mat(b.materiaId))
+    .forEach(b => out[b.materiaId] = (out[b.materiaId] || 0) + Math.max(0, minDe(b.fim) - minDe(b.inicio)));
+  return out;
+}
 const restaFoco = () => Math.max(0, foco.pausado ?? (foco.fim - Date.now()));
 const relogio = ms => { const t = Math.ceil(ms / 1000); return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); };
 const horasMin = m => m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? " " + (m % 60) + "min" : ""}` : `${m}min`;
@@ -1330,7 +1520,8 @@ function minutosSemana(){
 }
 function painelFoco(){
   if (!S.materias.length) return "";
-  const sem = minutosSemana(), max = Math.max(1, ...sem.map(x => x[1]));
+  const feito = minutosSemana().reduce((a, x) => a + x[1], 0), plan = Object.values(minutosPlanejados()).reduce((a, x) => a + x, 0);
+  const dur = durFoco();
   let topo;
   if (foco.fase){
     const estudo = foco.fase === "estudo";
@@ -1341,19 +1532,18 @@ function painelFoco(){
         : `<button data-acao="focoPular">Pular pausa</button>`}</div></div>`;
   } else {
     const ultima = mat(foco.ultimaMat) ? foco.ultimaMat : S.materias[0].id;
-    topo = `<div class="foco"><div class="field" style="margin:0;flex:1;min-width:160px"><label for="focoMat">Matéria</label>
+    topo = `<div class="foco" style="align-items:center"><div class="relogio num">${String(dur).padStart(2, "0")}:00</div>
+        <div class="seg" role="group" aria-label="Duração">${[25, 50].map(n => `<button data-acao="focoDur" data-min="${n}" aria-pressed="${dur === n}">${n} min</button>`).join("")}</div></div>
+      <div class="foco"><div class="field" style="margin:0;flex:1;min-width:160px"><label for="focoMat">Matéria</label>
         <select id="focoMat">${S.materias.map(m => `<option value="${m.id}" ${m.id === ultima ? "selected" : ""}>${esc(m.nome)}</option>`).join("")}</select></div>
-      <button class="primary" data-acao="focoIniciar">Começar ${FOCO_EST} min</button></div>`;
+        <button class="primary" data-acao="focoIniciar">Começar</button></div>`;
   }
-  return `<section class="panel" style="margin-top:26px">
-    <div class="bar" style="margin-bottom:8px"><div><h3 style="margin:0">Cronômetro de estudo</h3>
-      <div class="need">${FOCO_EST} min de estudo e ${FOCO_PAUSA} de pausa. Se parar antes, guarda os minutos já estudados.</div></div></div>
+  return `<section class="panel">
+    <div class="bar" style="margin-bottom:8px"><div><h3 style="margin:0">Cronômetro</h3><div class="need">${foco.fase ? (foco.dur || FOCO_EST) : dur} min de estudo e ${pausaDe(foco.fase ? (foco.dur || FOCO_EST) : dur)} de pausa</div></div>
+      <button class="ghost" data-acao="plano">Plano de estudo</button></div>
     ${topo}
-    <h3 style="margin-top:14px;font-size:.95rem">Esta semana${sem.length ? ` · <span class="num">${horasMin(sem.reduce((a, x) => a + x[1], 0))}</span>` : ""}</h3>
-    ${sem.length ? `<div class="list">${sem.map(([id, m]) => `<div class="row" style="display:block">
-        <div class="bar" style="margin:0"><span><span class="dot" style="background:${esc(corDe(id))}"></span> ${esc(nomeDe(id))}</span><span class="num">${horasMin(m)}</span></div>
-        <div class="meter"><i style="width:${m / max * 100}%;background:${esc(corDe(id))}"></i></div></div>`).join("")}</div>`
-      : '<p class="empty">Nenhum estudo com o cronômetro nesta semana.</p>'}
+    <div class="cron-meta"><div class="lin"><span>Nesta semana</span><span class="need num"><b style="color:var(--fg)">${horasMin(feito)}</b>${plan ? ` de ${horasMin(plan)} planejadas` : ""}</span></div>
+      ${plan ? `<div class="meter"><i style="width:${Math.min(100, feito / plan * 100)}%;background:var(--accent-fill)"></i></div>` : ""}</div>
   </section>`;
 }
 async function salvarSessao(materiaId, minutos, dia){
@@ -1362,15 +1552,15 @@ async function salvarSessao(materiaId, minutos, dia){
 // confere se uma fase acabou (também depois de a página ficar fechada)
 async function conferirFoco(){
   if (mode === "carregando" || !foco.fase || foco.pausado != null || Date.now() < foco.fim) return;
-  const aoVivo = Date.now() - foco.fim < 5000;
+  const aoVivo = Date.now() - foco.fim < 5000, dp = foco.durPadrao;
   if (foco.fase === "estudo"){
-    const { materiaId, fim } = foco;
-    foco = { fase:"pausa", materiaId, ultimaMat: materiaId, fim: fim + FOCO_PAUSA * 60000 }; guardarFoco();
-    await salvarSessao(materiaId, FOCO_EST, isoDe(new Date(fim)));
-    if (aoVivo) avisarFoco("Hora da pausa", `${FOCO_EST} min de ${nomeDe(materiaId)} concluídos. Descanse ${FOCO_PAUSA} min.`);
+    const { materiaId, fim } = foco, dur = foco.dur || FOCO_EST, pausa = pausaDe(dur);
+    foco = { fase:"pausa", materiaId, ultimaMat: materiaId, durPadrao: dp, fim: fim + pausa * 60000 }; guardarFoco();
+    await salvarSessao(materiaId, dur, isoDe(new Date(fim)));
+    if (aoVivo) avisarFoco("Hora da pausa", `${dur} min de ${nomeDe(materiaId)} concluídos. Descanse ${pausa} min.`);
     return conferirFoco();
   }
-  foco = { ultimaMat: foco.materiaId }; guardarFoco();
+  foco = { ultimaMat: foco.materiaId, durPadrao: dp }; guardarFoco();
   if (aoVivo) avisarFoco("Pausa acabou", "Pronta para mais uma rodada?");
   render();
 }
@@ -1382,23 +1572,28 @@ function tiqueFoco(){
   conferirFoco();
 }
 setInterval(tiqueFoco, 1000);
-function acaoFoco(acao){
+// "valor" é a matéria (botão ▶ do plano de estudo) ou a duração (25/50)
+function acaoFoco(acao, valor){
   if (acao === "focoIniciar"){
-    const materiaId = $("#focoMat")?.value; if (!materiaId) return;
+    if (foco.fase){ toast("O cronômetro já está ligado."); return; }
+    const materiaId = valor || $("#focoMat")?.value; if (!materiaId) return;
     // o som e a permissão de notificação precisam ser liberados num toque
     try { somCtx = somCtx || new (window.AudioContext || window.webkitAudioContext)(); somCtx.resume(); } catch(e){}
     if ("Notification" in window && Notification.permission === "default") Notification.requestPermission().catch(() => {});
-    foco = { fase:"estudo", materiaId, ultimaMat: materiaId, inicio: Date.now(), fim: Date.now() + FOCO_EST * 60000 };
+    const dur = durFoco();
+    foco = { fase:"estudo", materiaId, ultimaMat: materiaId, durPadrao: foco.durPadrao, dur, inicio: Date.now(), fim: Date.now() + dur * 60000 };
+    if (valor) toast(`Cronômetro ligado: ${nomeDe(materiaId)}`);
+  } else if (acao === "focoDur"){ foco.durPadrao = +valor === 50 ? 50 : FOCO_EST;
   } else if (acao === "focoPausar"){
     if (foco.pausado != null){ foco.fim = Date.now() + foco.pausado; delete foco.pausado; }
     else foco.pausado = foco.fim - Date.now();
   } else if (acao === "focoParar"){
     // guarda os minutos inteiros já estudados
-    const feitos = Math.floor((FOCO_EST * 60000 - restaFoco()) / 60000);
+    const feitos = Math.floor(((foco.dur || FOCO_EST) * 60000 - restaFoco()) / 60000);
     salvarSessao(foco.materiaId, feitos);
     if (feitos >= 1) toast(`${feitos} min guardados`);
-    foco = { ultimaMat: foco.materiaId };
-  } else if (acao === "focoPular") foco = { ultimaMat: foco.materiaId };
+    foco = { ultimaMat: foco.materiaId, durPadrao: foco.durPadrao };
+  } else if (acao === "focoPular") foco = { ultimaMat: foco.materiaId, durPadrao: foco.durPadrao };
   guardarFoco(); render(); tiqueFoco();
 }
 
@@ -1415,13 +1610,20 @@ function linhaTarefa(t, comMateria){
       <span><span class="t">${esc(t.titulo)}</span>${exTag(t)}${sub?`<span class="m" style="display:block">${sub}</span>`:""}</span></label>
     ${prazo}<button class="ghost" data-edit="tarefas" data-id="${t.id}" aria-label="Editar ${esc(t.titulo)}">Editar</button></div>`;
 }
-function painelTarefas(){
+// Hoje > Para fazer: as tarefas mais urgentes e as sessões do plano de estudo marcadas para hoje
+function painelParaFazer(){
   const pend = ordemTarefas(S.tarefas.filter(t => !t.feita && mat(t.materiaId)));
-  const mostra = pend.slice(0, 8);
-  return `<section class="panel" style="margin-top:26px">
-    <div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Tarefas</h3><button class="ghost" data-novo="tarefas">+ Tarefa</button></div>
-    ${mostra.length ? `<div class="list">${mostra.map(t => linhaTarefa(t, true)).join("")}</div>${pend.length > mostra.length ? `<p class="need">E mais ${pend.length - mostra.length} na aba Matérias.</p>` : ""}`
-      : '<p class="empty">Nenhuma tarefa pendente.</p>'}
+  const mostra = pend.slice(0, 4), hoje = hojeISO(), min = planoCfg().minutos;
+  const plano = (planoEstudo().find(d => d.dia === hoje) || { itens: [] }).itens;
+  const linhaPlano = it => { const rot = rotuloSessao(it.p, hoje);
+    return `<div class="row tarefa-plano"><label class="est"><input type="checkbox" data-estudo="${it.p.id}" data-dia="${hoje}" ${it.feito ? "checked" : ""} aria-label="Feito: ${esc(rot)}, ${esc(it.p.titulo)}">
+      <span><span class="t">${rot}: ${esc(it.p.titulo)}</span><span class="m" style="display:block"><span class="dot" style="background:${esc(corDe(it.p.materiaId))}"></span> ${esc(nomeDe(it.p.materiaId))} · plano de estudo · ${min} min</span></span></label>
+      ${it.feito ? "" : `<button class="play" data-acao="focoIniciar" data-mat="${it.p.materiaId}" aria-label="Começar o cronômetro em ${esc(nomeDe(it.p.materiaId))}">${svgI('<path d="M7 4.5v15l12.5-7.5z"/>')}</button>`}</div>`; };
+  const linhas = [...mostra.map(t => linhaTarefa(t, true)), ...plano.map(linhaPlano)];
+  return `<section class="panel">
+    <div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Para fazer</h3><button class="ghost" data-novo="tarefas">+ Tarefa</button></div>
+    ${linhas.length ? `<div class="list">${linhas.join("")}${pend.length > mostra.length ? `<a class="row" href="#materias"><span class="grow" style="color:var(--accent)">Todas as tarefas</span><span class="m num">${pend.length}</span><span class="chev"></span></a>` : ""}</div>`
+      : '<p class="empty">Nada para fazer agora. As tarefas e o plano de estudo de hoje aparecem aqui.</p>'}
   </section>`;
 }
 /* ---------- anotações rápidas ---------- */
@@ -1437,20 +1639,6 @@ function linhaAnot(a, comMateria){
   const sub = [a.fixada ? "fixada" : "", comMateria && a.materiaId ? `<span class="dot" style="background:${esc(corDe(a.materiaId))}"></span> ${esc(nomeDe(a.materiaId))}` : "", quandoAnot(a.criada)].filter(Boolean).join(" · ");
   return `<button type="button" class="row anot" data-edit="anotacoes" data-id="${a.id}">
     <span class="grow"><span class="anot-txt">${esc(a.texto)}</span><span class="m" style="display:block">${sub}</span></span></button>`;
-}
-function painelAnotacoes(){
-  const todas = ordemAnot(S.anotacoes), mostra = todas.slice(0, 3);
-  return `<section class="panel" style="margin-top:26px">
-    <div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Anotações</h3><div class="filter">
-      ${todas.length > 3 ? `<button class="ghost" data-acao="anotacoes">Ver todas (${todas.length})</button>` : ""}<button class="ghost" data-novo="anotacoes">+ Anotação</button></div></div>
-    ${mostra.length ? `<div class="list">${mostra.map(a => linhaAnot(a, true)).join("")}</div>` : '<p class="empty">Anote aqui o que o professor falou para não esquecer.</p>'}
-  </section>`;
-}
-function blocoAnotacoesMat(m){
-  const l = ordemAnot(S.anotacoes.filter(a => a.materiaId === m.id));
-  return `<div class="notas"><div class="bar" style="margin:0"><span class="label">Anotações${l.length ? ` · ${l.length}` : ""}</span>
-      <button class="ghost" data-novo="anotacoes" data-mat="${m.id}">+ Anotação</button></div>
-    ${l.length ? `<div class="list">${l.slice(0, 3).map(a => linhaAnot(a, false)).join("")}</div>${l.length > 3 ? `<button class="ghost" data-acao="anotacoes" data-mat="${m.id}">Ver todas (${l.length})</button>` : ""}` : ""}</div>`;
 }
 function abrirAnotacoes(filtro){
   const frm = $("#frm");
@@ -1468,15 +1656,9 @@ function abrirAnotacoes(filtro){
   $("#an_nova").onclick = () => { $("#dlg").close(); abrirForm("anotacoes", null, filtro && filtro !== "-" ? { materiaId: filtro } : {}); };
   $("#an_lista").onclick = e => { const b = e.target.closest("[data-edit]"); if (!b) return; $("#dlg").close(); abrirForm("anotacoes", b.dataset.id); };
   desenhar();
-  $("#dlg").showModal();
+  mostrarDlg();
 }
 
-function blocoTarefas(m){
-  const ts = ordemTarefas(S.tarefas.filter(t => t.materiaId === m.id)), feitas = ts.filter(t => t.feita).length;
-  return `<div class="notas"><div class="bar" style="margin:0"><span class="label">Tarefas${ts.length ? ` · ${feitas} de ${ts.length} feitas` : ""}</span>
-      <button class="ghost" data-novo="tarefas" data-mat="${m.id}">+ Tarefa</button></div>
-    ${ts.length ? `<div class="list">${ts.map(t => linhaTarefa(t, false)).join("")}</div>` : ""}</div>`;
-}
 async function marcarTarefa(id, feita){
   const t = S.tarefas.find(x => x.id === id); if (!t) return;
   const { id:_, ...resto } = t;
@@ -1505,13 +1687,6 @@ function linkSeguro(u){
   try { const x = new URL(t); return /^https?:$/.test(x.protocol) ? x.href : null; } catch(e){ return null; }
 }
 const nomeLink = l => l.titulo || l.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-function blocoNotas(m){
-  const links = (m.links || []).filter(l => linkSeguro(l.url));
-  return `<div class="notas">
-    ${links.length ? `<div class="links">${links.map(l => `<a href="${esc(linkSeguro(l.url))}" target="_blank" rel="noopener noreferrer">${esc(nomeLink(l))}</a>`).join("")}</div>` : ""}
-    ${m.anotacoes ? `<div class="nota-txt">${esc(m.anotacoes)}</div>` : ""}
-    <button class="ghost" data-acao="notas" data-id="${m.id}">${links.length || m.anotacoes ? "Editar anotações e links" : "+ Anotações e links"}</button></div>`;
-}
 function abrirNotas(id){
   const m = mat(id); if (!m) return;
   const frm = $("#frm");
@@ -1541,7 +1716,7 @@ function abrirNotas(id){
     if (await salvar("materias", id, { ...resto, anotacoes: $("#n_txt").value.trim(), links })){ $("#dlg").close(); toast("Salvo"); }
   };
   $("#cancel").onclick = () => $("#dlg").close();
-  $("#dlg").showModal();
+  mostrarDlg();
 }
 
 /* ---------- formulários ---------- */
@@ -1669,7 +1844,7 @@ function mostrarErro(campoId, msg){
 
 function abrirForm(col, id, preset={}){
   const F = FORMS[col], item = id ? S[col].find(x=>x.id===id) : null;
-  if (col!=="materias" && col!=="eventos" && col!=="anotacoes" && !S.materias.length){ toast("Cadastre uma matéria primeiro."); location.hash="#materias"; return; }
+  if (col!=="materias" && col!=="eventos" && col!=="anotacoes" && !S.materias.length){ $("#dlg").close(); toast("Cadastre uma matéria primeiro."); location.hash="#materias"; return; }
   const dados = { ...preset, ...(item||{}) };
   const campos = F.campos.map(c => c.duo ? `<div class="duo">${c.duo.map(d=>campoHTML(d,dados[d.k])).join("")}</div>` : campoHTML(c, dados[c.k])).join("");
   const frm = $("#frm");
@@ -1708,7 +1883,7 @@ function abrirForm(col, id, preset={}){
     del.textContent = deps.length ? `Confirmar: apaga também ${deps.length} ${deps.length>1?"itens":"item"} dela` : "Confirmar exclusão";
     setTimeout(() => { if (del.isConnected){ delete del.dataset.arm; del.textContent = "Excluir"; } }, 3500);
   };
-  $("#dlg").showModal();
+  mostrarDlg();
 }
 
 function abrirConfig(){
@@ -1732,13 +1907,13 @@ function abrirConfig(){
     await salvarConfig({ ...S.config, mediaMin, freqMin, exameMedia, exameDireito });
     $("#dlg").close(); toast("Salvo"); };
   $("#cancel").onclick = () => $("#dlg").close();
-  $("#dlg").showModal();
+  mostrarDlg();
 }
 
 // "Faltei hoje": registra a falta de hoje em várias matérias de uma vez.
 // Já vêm marcadas as matérias com aula hoje no cronograma; o número de aulas sai da duração do bloco (50 min por aula).
 function abrirFaltei(){
-  if (!S.materias.length){ toast("Cadastre uma matéria primeiro."); location.hash="#materias"; return; }
+  if (!S.materias.length){ $("#dlg").close(); toast("Cadastre uma matéria primeiro."); location.hash="#materias"; return; }
   const hoje = hojeISO(), dia = new Date().getDay(), aulasHoje = {};
   const folga = semAula(hoje);
   S.cronograma.filter(b => !folga && +b.dia === dia && b.tipo === "aula" && b.inicio && b.fim).forEach(b => {
@@ -1773,7 +1948,7 @@ function abrirFaltei(){
     if (n){ $("#dlg").close(); toast(n === 1 ? "Falta registrada" : `Falta registrada em ${n} matérias`); }
   };
   $("#cancel").onclick = () => $("#dlg").close();
-  $("#dlg").showModal();
+  mostrarDlg();
 }
 
 /* ---------- simulação de notas ---------- */
@@ -1987,6 +2162,7 @@ function abrirNovoSemestre(){
     await salvarConfig({ ...S.config, estudoFeito: feito });
     $("#dlg").close(); toast("Novo semestre pronto"); };
   $("#cancel").onclick = () => $("#dlg").close();
+  mostrarDlg();
 }
 function abrirBackup(){
   const frm = $("#frm");
@@ -2023,7 +2199,7 @@ function abrirBackup(){
     };
     rd.readAsText(f);
   };
-  $("#dlg").showModal();
+  mostrarDlg();
 }
 
 /* ---------- agenda (.ics) ---------- */
@@ -2106,7 +2282,7 @@ function abrirLembretes(){
     notificar("Lembretes ligados", l.length ? l.slice(0, 5).join("\n") : "Nada vence hoje ou amanhã.");
     avisos.ultimo = hojeISO(); guardarAvisos();
   };
-  $("#dlg").showModal();
+  mostrarDlg();
 }
 
 function exportarAgenda(){
@@ -2167,22 +2343,27 @@ function vHoras(){
   const catDe = x => CAT_HORAS.some(c => c[0] === x.categoria) ? x.categoria : "outras";
   // em cada categoria só contam as horas até o limite (se houver)
   const cats = CAT_HORAS.map(([k, n]) => { const a = somaHoras(anex.filter(x => catDe(x) === k)), t = somaHoras(l.filter(x => catDe(x) === k)), lim = num(lims[k]) || 0;
-    return { n, a, t, lim, conta: lim ? Math.min(a, lim) : a }; });
+    return { n, a, t, p: t - a, lim, conta: lim ? Math.min(a, lim) : a }; });
   const feitas = cats.reduce((t, c) => t + c.conta, 0);
-  const pct = meta ? Math.min(100, feitas / meta * 100) : 0;
-  const resumo = `<div class="card" style="margin-bottom:26px"><div><span class="big">${nHoras(feitas)}</span> <span class="need">${meta ? `de ${nHoras(meta)} horas contam` : "horas anexadas"}</span></div>
+  const pct = meta ? Math.min(100, feitas / meta * 100) : 0, hPend = somaHoras(pend), prazo = S.config.horasPrazo;
+  const resumo = `<div class="card"><div><span class="big" style="font-size:2rem">${nHoras(feitas)}</span> <span class="need">${meta ? `de ${nHoras(meta)} h contam` : "horas anexadas"}</span></div>
     ${meta ? `<div class="meter"><i style="width:${pct}%;background:var(--ok)"></i></div>` : ""}
-    <p class="need" style="margin:6px 0 0">${pend.length ? `Falta anexar ${nHoras(somaHoras(pend))} h (${pend.length} ${pend.length > 1 ? "atividades" : "atividade"}). Total registrado: ${nHoras(total)} h.` : l.length ? "Tudo o que você registrou já foi anexado." : "Registre as atividades e guarde o certificado de cada uma."}
-    ${meta ? "" : " Para ver o progresso, informe a meta em Metas e limites."}
-    ${S.config.horasPrazo ? `<br>Prazo de entrega: ${fmtData(S.config.horasPrazo)}${pend.length ? " (" + quandoHoras(diasAte(S.config.horasPrazo)) + ")" : ""}.` : ""}</p></div>`;
-  const linhaCat = c => { const sobra = c.lim && c.t > c.lim;
-    return `<div class="row"><div class="grow"><div class="t">${esc(c.n)}</div><div class="m">${nHoras(c.a)} h anexadas${c.lim ? ` · limite ${nHoras(c.lim)} h` : ""}${sobra ? ` · você registrou ${nHoras(c.t)} h, só ${nHoras(c.lim)} contam` : ""}</div></div>
-      <span class="chip ${sobra || (c.lim && c.conta >= c.lim) ? "warn" : c.conta ? "ok" : ""} num">${nHoras(c.conta)}${c.lim ? " / " + nHoras(c.lim) : ""} h</span></div>`; };
+    <div class="need">${[meta ? (feitas >= meta ? "Meta completa" : `Faltam ${nHoras(meta - feitas)} h`) : "Para ver o progresso, informe a meta em Ajustes → Metas das horas", prazo ? `prazo ${fmtData(prazo)}${pend.length ? " (" + quandoHoras(diasAte(prazo)) + ")" : ""}` : ""].filter(Boolean).join(" · ")}</div>
+    ${pend.length ? `<div class="need txt-warn">${nHoras(hPend)} h feitas esperando anexo (${pend.length} ${pend.length > 1 ? "atividades" : "atividade"})</div>`
+      : l.length ? '<div class="need">Tudo o que você registrou já foi anexado.</div>' : '<div class="need">Registre as atividades no botão + (Hora complementar) e guarde o certificado de cada uma.</div>'}
+    ${total !== feitas && l.length ? `<div class="need">Total registrado: ${nHoras(total)} h.</div>` : ""}</div>`;
+  const linhaCat = c => { const sobra = c.lim && c.a > c.lim;
+    return `<div class="row" style="display:block"><div class="lin"><span class="t">${esc(c.n)}</span><span class="m num" style="white-space:nowrap"><b style="color:var(--fg)">${nHoras(c.conta)}</b>${c.lim ? ` de ${nHoras(c.lim)}` : ""} h</span></div>
+      ${c.lim ? `<div class="meter"><i style="width:${Math.min(100, c.conta / c.lim * 100)}%;background:var(--ok)"></i></div>` : ""}
+      ${c.p ? `<div class="m txt-warn" style="margin-top:4px">+ ${nHoras(c.p)} h para anexar</div>` : ""}
+      ${sobra ? `<div class="m" style="margin-top:4px">Você anexou ${nHoras(c.a)} h, só ${nHoras(c.lim)} contam</div>` : ""}</div>`; };
   const porCat = cats.filter(c => c.t || c.lim);
-  const grupo = (tit, itens, vazio) => `<section class="panel" style="margin-top:26px"><div class="bar" style="margin-bottom:8px"><h3 style="margin:0">${tit}</h3></div>
+  const grupo = (tit, itens, vazio) => `<section class="panel mt"><div class="bar" style="margin-bottom:8px"><h3 style="margin:0">${tit}</h3></div>
     ${itens.length ? `<div class="list">${itens.map(linhaHora).join("")}</div>` : `<p class="empty">${vazio}</p>`}</section>`;
-  return `<div class="bar"><button class="ghost" data-acao="limitesHoras">Metas e limites</button><button class="primary" data-acao="hora">+ Atividade</button></div><p class="need" style="margin:-6px 4px 14px">${textoArquivos()}</p>
-    ${resumo}${porCat.length ? `<section class="panel"><div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Por categoria</h3></div><div class="list">${porCat.map(linhaCat).join("")}</div></section>` : ""}${grupo("A anexar", pend, "Nada pendente.")}${grupo("Já anexadas", anex, "Nenhuma ainda.")}`;
+  return `${resumo}
+    ${porCat.length ? `<section class="panel mt"><div class="bar" style="margin-bottom:8px"><h3 style="margin:0">Por categoria</h3><button class="ghost" data-acao="limitesHoras">Limites</button></div><div class="list">${porCat.map(linhaCat).join("")}</div></section>` : ""}
+    ${grupo("Para anexar", pend, "Nada pendente.")}${grupo("Anexadas", anex, "Nenhuma ainda.")}
+    <p class="need" style="margin:14px 4px 0">${textoArquivos()}</p>`;
 }
 function abrirLimitesHoras(){
   const lims = S.config.horasLimites || {}, v = n => esc(nHoras(num(n) || 0));
@@ -2207,7 +2388,7 @@ function abrirLimitesHoras(){
     await salvarConfig({ ...S.config, horasMeta, horasLimites, horasPrazo });
     $("#dlg").close(); toast("Salvo"); };
   $("#cancel").onclick = () => $("#dlg").close();
-  $("#dlg").showModal();
+  mostrarDlg();
 }
 async function abrirArqHora(id){
   const x = S.horas.find(h => h.id === id); if (!x) return;
@@ -2276,22 +2457,24 @@ function abrirHora(id){
     del.dataset.arm = 1; del.textContent = "Confirmar exclusão";
     setTimeout(() => { if (del.isConnected){ delete del.dataset.arm; del.textContent = "Excluir"; } }, 3500);
   };
-  $("#dlg").showModal();
+  mostrarDlg();
 }
 
 /* ---------- render e rotas ---------- */
 const TITULOS = { painel:"Hoje", cronograma:"Cronograma", provas:"Provas e notas", faltas:"Faltas", materias:"Matérias", horas:"Horas" };
 const VIEWS = { painel:vPainel, cronograma:vCronograma, provas:vProvas, faltas:vFaltas, materias:vMaterias, horas:vHoras };
-function rota(){ const h = location.hash.slice(1); return VIEWS[h] ? h : "painel"; }
+// "#m/código" é a tela de uma matéria (fica na aba Matérias)
+const idRota = () => { const h = location.hash.slice(1); if (!h.startsWith("m/")) return null; try { return decodeURIComponent(h.slice(2)); } catch(e){ return null; } };
+function rota(){ if (idRota() != null) return "materia"; const h = location.hash.slice(1); return VIEWS[h] ? h : "painel"; }
 let renderPend = false;
 function render(){
   if (renderPend) return; renderPend = true;
   requestAnimationFrame(() => {
     renderPend = false;
-    const r = rota();
-    document.querySelectorAll("#tabs a").forEach(a => { if (a.getAttribute("href")==="#"+r) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
-    $("#titulo").textContent = TITULOS[r];
-    $("#view").innerHTML = mode==="carregando" ? vCarregando() : VIEWS[r]();
+    const r = rota(), aba = r === "materia" ? "materias" : r;
+    document.querySelectorAll("#tabs a").forEach(a => { if (a.getAttribute("href")==="#"+aba) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+    $("#titulo").textContent = r === "materia" ? (mat(idRota())?.nome || "Matéria") : TITULOS[r];
+    $("#view").innerHTML = mode==="carregando" ? vCarregando() : r === "materia" ? vMateria(idRota()) : VIEWS[r]();
     // quadro com cabeçalho: o título fica fora e o resto entra num .grupo (lista agrupada, como no iPhone)
     $("#view").querySelectorAll(".panel").forEach(p => { const h = p.firstElementChild;
       if (!h || !h.matches(".bar,h3") || !h.nextElementSibling) return;
@@ -2309,10 +2492,10 @@ $("#view").addEventListener("click", async e => {
     if (!b) return;
   }
   if (b.dataset.novo) abrirForm(b.dataset.novo, null, { ...(b.dataset.mat ? {materiaId:b.dataset.mat} : {}), ...(b.dataset.dia!=null ? {dia:b.dataset.dia} : {}), ...(b.dataset.data ? {data:b.dataset.data} : {}) });
+  else if (b.dataset.diacron){ diaCron = b.dataset.diacron; render(); }
   else if (b.dataset.vis){ visCron = b.dataset.vis; try { localStorage.setItem("meu-semestre-vis", visCron); } catch(e){} render(); }
   else if (b.dataset.mes){ const n = +b.dataset.mes, h = new Date(); mesRef = n ? new Date(mesRef.getFullYear(), mesRef.getMonth()+n, 1) : new Date(h.getFullYear(), h.getMonth(), 1); render(); }
   else if (b.dataset.edit) abrirForm(b.dataset.edit, b.dataset.id);
-  else if (b.id==="cfg") abrirConfig();
   else if (b.dataset.acao==="imgHorario") imagemHorario();
   else if (b.dataset.acao==="hora") abrirHora(b.dataset.id);
   else if (b.dataset.acao==="limitesHoras") abrirLimitesHoras();
@@ -2322,13 +2505,13 @@ $("#view").addEventListener("click", async e => {
   else if (b.dataset.acao==="lembretes") abrirLembretes();
   else if (b.dataset.acao==="plano") abrirPlano();
   else if (b.dataset.acao==="faltei") abrirFaltei();
-  else if (b.dataset.acao==="todasFaltas") abrirTodasFaltas();
+  else if (b.dataset.acao==="todasFaltas") abrirTodasFaltas(b.dataset.mat || "");
   else if (b.dataset.acao==="anotacoes") abrirAnotacoes(b.dataset.mat || "");
   else if (b.dataset.acao==="periodo") abrirPeriodo();
-  else if (b.dataset.acao?.startsWith("foco")) acaoFoco(b.dataset.acao);
+  else if (b.dataset.acao?.startsWith("foco")) acaoFoco(b.dataset.acao, b.dataset.mat || b.dataset.min);
   else if (b.dataset.hist) apagarHistorico(b);
   else if (b.dataset.acao==="notas") abrirNotas(b.dataset.id);
-  else if (b.dataset.modo){ modoProvas = b.dataset.modo; render(); }
+  else if (b.dataset.modo){ modoProvas = b.dataset.modo; if (b.dataset.fprova != null) filtroProvas = b.dataset.fprova; render(); }
   else if (b.dataset.sacao) acaoSim(b);
   else if (b.id==="limparEx"){
     if (!b.dataset.arm){ b.dataset.arm=1; b.textContent="Confirmar: apagar exemplos"; return; }
@@ -2367,8 +2550,8 @@ $("#view").addEventListener("change", e => {
   else if (e.target.dataset.tarefa) marcarTarefa(e.target.dataset.tarefa, e.target.checked);
   else if (e.target.dataset.estudo) marcarEstudo(e.target.dataset.estudo, e.target.dataset.dia, e.target.checked);
 });
-window.addEventListener("hashchange", render);
-$("#bkp").onclick = abrirBackup;
+// trocar de aba ou abrir uma matéria começa do topo da tela
+window.addEventListener("hashchange", () => { scrollTo(0, 0); render(); });
 
 // Trava a rolagem da página enquanto a janela (#dlg) está aberta. No iPhone, só esconder a barra
 // de rolagem não basta: a página é "presa" no lugar e volta para a mesma posição ao fechar.
@@ -2442,12 +2625,10 @@ function abrirBusca(){
     if (b.dataset.col === "notas") abrirNotas(b.dataset.id);
     else abrirForm(b.dataset.col, b.dataset.id);
   };
-  $("#dlg").showModal(); q.focus(); q.select();
+  mostrarDlg(); q.focus(); q.select();
 }
-{ // botão no topo (antes do Backup) e atalho "/" ou Ctrl+K no computador
-  const b = document.createElement("button"); b.className = "topo-btn"; b.id = "buscar"; b.setAttribute("aria-label", "Buscar"); b.title = "Buscar";
-  b.innerHTML = svgI('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/>');
-  $("#bkp").before(b); b.onclick = abrirBusca;
+{ // botão no topo e atalho "/" ou Ctrl+K no computador
+  $("#buscar").onclick = abrirBusca;
   document.addEventListener("keydown", e => {
     const digitando = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
     if ((e.key === "/" && !digitando) || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))){
@@ -2470,13 +2651,12 @@ let tema = "", corApp = ""; try { tema = localStorage.getItem(LS_TEMA) || ""; co
 if (!CORES_APP.some(c => c[0] === corApp)) corApp = "";
 const corBarra = document.querySelectorAll('meta[name="theme-color"]'), corOriginal = [...corBarra].map(m => m.content);
 function aplicarTema(){
-  const [valor, nome, icone] = TEMAS.find(t => t[0] === tema) || TEMAS[0];
+  const [valor, nome] = TEMAS.find(t => t[0] === tema) || TEMAS[0];
   if (valor) document.documentElement.dataset.theme = valor;
   else if (FORA_DO_CLAUDE) delete document.documentElement.dataset.theme;
   if (corApp) document.documentElement.dataset.cor = corApp; else delete document.documentElement.dataset.cor;
   // cor da barra do navegador e do app instalado
   corBarra.forEach((m, i) => m.content = valor ? (valor === "dark" ? "#000000" : "#f2f2f7") : corOriginal[i]);
-  $("#tema").innerHTML = icone;
   return nome;
 }
 function guardar(chave, valor){ try { valor ? localStorage.setItem(chave, valor) : localStorage.removeItem(chave); } catch(e){} }
@@ -2498,11 +2678,63 @@ function abrirAparencia(){
   $("#cancel").onclick = () => $("#dlg").close();
   frm.onsubmit = e => e.preventDefault();
   marcar();
-  $("#dlg").showModal();
+  mostrarDlg();
 }
-$("#tema").onclick = abrirAparencia;
 aplicarTema();
 $("#sinc").onclick = botaoSinc;
+
+/* ---------- Ajustes e botão + ---------- */
+// Ajustes (ícone no topo): toda configuração num lugar só. Cada opção abre a sua janela no lugar desta.
+let pedidoInstalar = null;
+function abrirAjustes(){
+  const frm = $("#frm");
+  let ult = null; try { ult = localStorage.getItem(LS_BACKUP); } catch(e){}
+  const op = (id, nome, sub) => `<button type="button" data-aj="${id}"><span>${nome}${sub ? `<small>${sub}</small>` : ""}</span><span aria-hidden="true">›</span></button>`;
+  const nomeTema = (TEMAS.find(t => t[0] === tema) || TEMAS[0])[1], nomeCor = (CORES_APP.find(c => c[0] === corApp) || CORES_APP[0])[1];
+  const meta = num(S.config.horasMeta);
+  frm.innerHTML = `<h2 tabindex="-1" autofocus>Ajustes</h2>
+    <div class="opcoes lista">${op("aparencia", "Aparência", `${nomeTema} · ${nomeCor}`)}${op("criterios", "Critérios de aprovação", `média ${fmt(S.config.mediaMin)} · frequência ${S.config.freqMin}%`)}${op("periodo", "Período das aulas e feriados")}${op("plano", "Plano de estudo", `${planoCfg().sessoes} sessões de ${planoCfg().minutos} min antes de cada prova`)}${op("horas", "Metas das horas complementares", meta ? `${nHoras(meta)} h` : "")}</div>
+    <div class="opcoes lista">${FORA_DO_CLAUDE ? op("lembretes", "Lembretes", "agenda do celular e notificação") : ""}${op("backup", "Backup", FORA_DO_CLAUDE ? (ult ? `último em ${fmtData(ult)}` : "nunca feito neste aparelho") : "")}${PODE_SINC ? op("sinc", "Sincronizar com o Google Drive", sinc.conectado ? "ligado neste aparelho" : "desligado") : ""}${op("novoSem", "Começar novo semestre")}${pedidoInstalar ? op("instalar", "Instalar como aplicativo") : ""}</div>
+    <div class="actions"><span></span><div class="r"><button type="button" id="cancel">Fechar</button></div></div>`;
+  const acoes = { aparencia:abrirAparencia, criterios:abrirConfig, periodo:abrirPeriodo, plano:abrirPlano, horas:abrirLimitesHoras, lembretes:abrirLembretes,
+    backup:abrirBackup, sinc:abrirSinc, novoSem:abrirNovoSemestre, instalar:instalarApp };
+  frm.querySelectorAll("[data-aj]").forEach(b => b.onclick = () => acoes[b.dataset.aj]());
+  frm.onsubmit = e => e.preventDefault();
+  $("#cancel").onclick = () => $("#dlg").close();
+  mostrarDlg();
+}
+async function instalarApp(){
+  $("#dlg").close();
+  if (!pedidoInstalar) return;
+  pedidoInstalar.prompt(); await pedidoInstalar.userChoice.catch(() => {}); pedidoInstalar = null;
+}
+// botão +: escolhe o que criar. Na tela de uma matéria, já vem com ela escolhida.
+const ADICIONAR = [
+  ["provas", "Prova ou trabalho", '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="m10 15 2 2 4-4"/>'],
+  ["tarefas", "Tarefa", '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'],
+  ["faltas", "Falta", '<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.6-3.6 3.2-5.5 6.5-5.5 1.2 0 2.3.25 3.2.7"/><path d="m16 15 5 5m0-5-5 5"/>'],
+  ["anotacoes", "Anotação", '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'],
+  ["cronograma", "Aula ou estudo na grade", '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'],
+  ["eventos", "Evento ou feriado", '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>'],
+  ["horas", "Hora complementar", '<circle cx="12" cy="9" r="5"/><path d="m9 13.5-1.5 7L12 18l4.5 2.5-1.5-7"/>'],
+  ["materias", "Matéria", '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'],
+];
+function abrirAdicionar(){
+  const frm = $("#frm"), mid = rota() === "materia" && mat(idRota()) ? idRota() : null;
+  frm.innerHTML = `<h2 tabindex="-1" autofocus>Adicionar${mid ? ` <span class="need">· ${esc(nomeDe(mid))}</span>` : ""}</h2>
+    <div class="add-grid">${ADICIONAR.map(([c, nome, d]) => `<button type="button" data-add="${c}"><span class="ic">${svgI(d)}</span>${nome}</button>`).join("")}</div>
+    <div class="actions"><span></span><div class="r"><button type="button" id="cancel">Cancelar</button></div></div>`;
+  frm.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
+    const c = b.dataset.add;
+    if (c === "horas") abrirHora();
+    else abrirForm(c, null, mid && c !== "materias" && c !== "eventos" ? { materiaId: mid } : {});
+  });
+  frm.onsubmit = e => e.preventDefault();
+  $("#cancel").onclick = () => $("#dlg").close();
+  mostrarDlg();
+}
+$("#adicionar").onclick = abrirAdicionar;
+$("#ajustes").onclick = abrirAjustes;
 
 /* ---------- modo aplicativo ---------- */
 // Só no site hospedado (http/https): liga o manifesto (nome e ícone do app) e o service worker (abre sem internet).
@@ -2511,11 +2743,9 @@ if (FORA_DO_CLAUDE && location.protocol.startsWith("http")){
   [["manifest","manifest.webmanifest"],["apple-touch-icon","apple-touch-icon.png"],["icon","icon-192.png"]].forEach(([rel, href]) => {
     const l = document.createElement("link"); l.rel = rel; l.href = href; document.head.append(l); });
   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
-  // Android e computador: o navegador avisa quando dá para instalar, e mostramos o botão "Instalar"
-  let pedido = null;
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedido = e; $("#instalar").hidden = false; });
-  window.addEventListener("appinstalled", () => { pedido = null; $("#instalar").hidden = true; toast("App instalado"); });
-  $("#instalar").onclick = async () => { if (!pedido) return; pedido.prompt(); await pedido.userChoice.catch(() => {}); pedido = null; $("#instalar").hidden = true; };
+  // Android e computador: o navegador avisa quando dá para instalar, e Ajustes mostra "Instalar como aplicativo"
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedidoInstalar = e; });
+  window.addEventListener("appinstalled", () => { pedidoInstalar = null; toast("App instalado"); });
 }
 
 $("#hoje").textContent = new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
