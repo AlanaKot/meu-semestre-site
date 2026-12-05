@@ -14,7 +14,7 @@ Fora do claude.ai, os dados ficam salvos no navegador do aparelho em que você u
 
 ## Backup
 
-No topo do site, o botão redondo com uma **caixa** abre o Backup. Ali dá para baixar um arquivo `.json` com todos os dados e importar o arquivo de volta.
+No topo do site, o botão redondo de **Ajustes** (dois controles deslizantes) abre a lista de ajustes. Toque em **Backup**. Ali dá para baixar um arquivo `.json` com todos os dados e importar o arquivo de volta.
 
 Use o backup para:
 
@@ -37,19 +37,19 @@ Os nomes dos menus do Google podem mudar um pouco.
 
 ### Ligar em cada aparelho
 
-1. No site, toque no botão redondo com uma **nuvem**, no topo.
+1. No site, abra **Ajustes** (botão redondo no topo) → **Sincronizar com o Google Drive**.
 2. Cole o ID do cliente e toque em **Conectar com o Google**.
 3. Escolha sua conta. O Google pode avisar que o app não foi verificado: como o app é seu, toque em **Continuar**.
 
-Os dados dos aparelhos se juntam, nada é apagado. Depois de cerca de uma hora sem uso, o Google pede para entrar de novo: o fim da página mostra "Toque na nuvem, no topo, para sincronizar". Para desligar: botão da **caixa** (Backup) → **Sincronização com o Google Drive** → **Desligar neste aparelho**.
+Os dados dos aparelhos se juntam, nada é apagado. Depois de cerca de uma hora sem uso, o Google pede para entrar de novo: o fim da página mostra "Toque na nuvem, no topo, para sincronizar". Com a sincronização ligada, aparece um botão com uma **nuvem** no topo. Para desligar: **Ajustes** → **Sincronizar com o Google Drive** → **Desligar neste aparelho**.
 
 ## Usar como aplicativo
 
 Com o site hospedado, dá para instalar o Meu Semestre na tela inicial. Ele ganha ícone próprio, abre sem a barra do navegador e funciona **sem internet**.
 
-- **Android (Chrome):** toque em **Instalar**, no topo do site. Se o botão não aparecer, use o menu ⋮ → **Instalar app**.
+- **Android (Chrome):** abra **Ajustes** → **Instalar como aplicativo**. Se a opção não aparecer, use o menu ⋮ → **Instalar app**.
 - **iPhone (Safari):** toque em Compartilhar → **Adicionar à Tela de Início**.
-- **Computador (Chrome ou Edge):** botão **Instalar** no topo do site, ou o ícone de instalar na barra de endereço.
+- **Computador (Chrome ou Edge):** **Ajustes** → **Instalar como aplicativo**, ou o ícone de instalar na barra de endereço.
 
 Os dados continuam no aparelho, como no navegador. O app instalado no iPhone guarda os dados separados do Safari, então use o **Backup** para passar de um para o outro.
 
