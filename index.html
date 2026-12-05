@@ -1780,7 +1780,9 @@ function abrirFaltei(){
 // Aba Provas > Simulação: uma cópia de mentira das avaliações de cada matéria (nome, peso, nota).
 // Fica guardada em S.config.simulacao e nunca mexe nas notas reais.
 const n1 = v => String(v).replace(".", ",");
-const dadosSim = id => { const d = S.config.simulacao?.[id] || {}; return { meta: d.meta || "", itens: d.itens || [] }; };
+// Simulações avulsas (para um amigo, por exemplo) ficam no mesmo lugar, com chave "av_..." e um nome livre.
+const ehAvulsa = id => id.startsWith("av_");
+const dadosSim = id => { const d = S.config.simulacao?.[id] || {}; return { nome: d.nome || "", meta: d.meta || "", itens: d.itens || [] }; };
 function resultadoSim(d){
   let erro = "";
   const lista = d.itens.map(x => {
@@ -1806,27 +1808,37 @@ function resultadoSim(d){
   return `<div class="bar" style="margin:0"><div><div class="label">Média ${resta ? "até agora" : "final"}</div>${chipMedia(media)}</div><div class="need" style="flex:1 1 200px">${frase}${exame ? "<br>" + exame : ""}</div></div>
     ${erro ? `<p class="erro" role="alert" style="margin-top:8px">${esc(erro)}</p>` : ""}`;
 }
-function vSimulacao(){
-  const cards = S.materias.filter(m => !filtroProvas || m.id === filtroProvas).map(m => { const d = dadosSim(m.id);
-    return `<section class="panel"><h3><span class="dot" style="background:${esc(m.cor)}"></span> ${esc(m.nome)}</h3>
+// cartão de uma simulação: de uma matéria (m) ou avulsa (sem m, com nome livre)
+function cartaoSim(id, m){ const d = dadosSim(id);
+    return `<section class="panel">${m ? `<h3><span class="dot" style="background:${esc(m.cor)}"></span> ${esc(m.nome)}</h3>`
+      : `<div class="field"><label for="nome_${id}">Nome da simulação</label><input id="nome_${id}" data-sm="${id}" data-sc="nome" value="${esc(d.nome)}" placeholder="Ex.: Cálculo da Ana"></div>`}
       ${d.itens.length ? `<div class="faltei">
         <div class="row"><div class="grow need">Avaliação</div><span class="need" style="width:64px;text-align:center">Peso</span><span class="need" style="width:64px;text-align:center">Nota</span><span style="width:30px"></span></div>
         ${d.itens.map(x => `<div class="row">
-          <div class="grow"><input data-sm="${m.id}" data-sx="${x.id}" data-sc="titulo" value="${esc(x.titulo)}" placeholder="Nome (ex.: P1)" aria-label="Nome da avaliação" style="width:100%;background:var(--fill)"></div>
-          <input class="qtd" data-sm="${m.id}" data-sx="${x.id}" data-sc="peso" inputmode="decimal" value="${esc(x.peso)}" aria-label="Peso de ${esc(x.titulo)}">
-          <input class="qtd" data-sm="${m.id}" data-sx="${x.id}" data-sc="nota" inputmode="decimal" value="${esc(x.nota)}" placeholder="?" aria-label="Nota em ${esc(x.titulo)} (de 0 a 10)">
-          <button type="button" class="ghost" data-sacao="del" data-sm="${m.id}" data-sx="${x.id}" aria-label="Remover ${esc(x.titulo)}" style="width:30px;padding:0">✕</button></div>`).join("")}
-      </div>` : '<p class="empty">Nenhuma avaliação aqui. Adicione as provas da matéria ou copie as notas reais.</p>'}
-      <div class="field"><label for="meta_${m.id}">Média que quero fechar (padrão: ${esc(fmt(S.config.mediaMin))})</label><input id="meta_${m.id}" data-sm="${m.id}" data-sc="meta" inputmode="decimal" value="${esc(d.meta)}" placeholder="${esc(fmt(S.config.mediaMin))}"></div>
-      <div class="panel" id="simRes_${m.id}" aria-live="polite">${resultadoSim(d)}</div>
-      <div class="bar"><button type="button" data-sacao="add" data-sm="${m.id}">+ Avaliação</button>
-        <div class="filter"><button type="button" class="ghost" data-sacao="copy" data-sm="${m.id}">Copiar notas reais</button>${d.itens.length ? `<button type="button" class="ghost" data-sacao="limpar" data-sm="${m.id}">Limpar</button>` : ""}</div></div>
-    </section>`; }).join("");
+          <div class="grow"><input data-sm="${id}" data-sx="${x.id}" data-sc="titulo" value="${esc(x.titulo)}" placeholder="Nome (ex.: P1)" aria-label="Nome da avaliação" style="width:100%;background:var(--fill)"></div>
+          <input class="qtd" data-sm="${id}" data-sx="${x.id}" data-sc="peso" inputmode="decimal" value="${esc(x.peso)}" aria-label="Peso de ${esc(x.titulo)}">
+          <input class="qtd" data-sm="${id}" data-sx="${x.id}" data-sc="nota" inputmode="decimal" value="${esc(x.nota)}" placeholder="?" aria-label="Nota em ${esc(x.titulo)} (de 0 a 10)">
+          <button type="button" class="ghost" data-sacao="del" data-sm="${id}" data-sx="${x.id}" aria-label="Remover ${esc(x.titulo)}" style="width:30px;padding:0">✕</button></div>`).join("")}
+      </div>` : `<p class="empty">Nenhuma avaliação aqui. ${m ? "Adicione as provas da matéria ou copie as notas reais." : "Adicione as provas que quer simular."}</p>`}
+      <div class="field"><label for="meta_${id}">Média que quero fechar (padrão: ${esc(fmt(S.config.mediaMin))})</label><input id="meta_${id}" data-sm="${id}" data-sc="meta" inputmode="decimal" value="${esc(d.meta)}" placeholder="${esc(fmt(S.config.mediaMin))}"></div>
+      <div class="panel" id="simRes_${id}" aria-live="polite">${resultadoSim(d)}</div>
+      <div class="bar"><button type="button" data-sacao="add" data-sm="${id}">+ Avaliação</button>
+        <div class="filter">${m ? `<button type="button" class="ghost" data-sacao="copy" data-sm="${id}">Copiar notas reais</button>${d.itens.length ? `<button type="button" class="ghost" data-sacao="limpar" data-sm="${id}">Limpar</button>` : ""}`
+          : `<button type="button" class="ghost" data-sacao="apagarSim" data-sm="${id}">Apagar simulação</button>`}</div></div>
+    </section>`;
+}
+function vSimulacao(){
+  const cards = S.materias.filter(m => !filtroProvas || m.id === filtroProvas).map(m => cartaoSim(m.id, m)).join("");
+  const avulsas = Object.keys(S.config.simulacao || {}).filter(ehAvulsa).map(id => cartaoSim(id)).join("");
   return `${avisoExemplo()}
   ${seletorModo()}
   <p class="need" style="margin:10px 4px 14px">Aqui você testa notas de mentira. Fica salvo, mas não muda suas notas reais.</p>
   <div class="bar"><div class="filter"><label class="label" for="fProva">Matéria</label><select id="fProva"><option value="">Todas</option>${S.materias.map(m=>`<option value="${m.id}" ${m.id===filtroProvas?"selected":""}>${esc(m.nome)}</option>`).join("")}</select></div></div>
-  ${cards || '<p class="empty">Cadastre uma matéria primeiro.</p>'}`;
+  ${cards || '<p class="empty">Cadastre uma matéria primeiro.</p>'}
+  <h3 style="margin:26px 4px 4px">Outras simulações</h3>
+  <p class="need" style="margin:0 4px 14px">Para simular as notas de um amigo, por exemplo. Não mexe nas simulações das suas matérias.</p>
+  ${avulsas}
+  <div class="bar"><button type="button" data-sacao="nova">+ Nova simulação</button></div>`;
 }
 // muda a simulação de uma matéria; "redesenhar" refaz a tela (adicionar, apagar, copiar), senão só guarda
 let tSim = null;
@@ -1841,7 +1853,7 @@ function guardarSimJa(){
 }
 window.addEventListener("pagehide", guardarSimJa);
 function mudarSim(mid, fn, redesenhar){
-  const d = dadosSim(mid), novo = { meta: d.meta, itens: d.itens.map(x => ({ ...x })) };
+  const d = dadosSim(mid), novo = { ...d, itens: d.itens.map(x => ({ ...x })) };
   fn(novo);
   S.config = { ...S.config, simulacao: { ...(S.config.simulacao || {}), [mid]: novo } };
   if (redesenhar) salvarConfig(S.config); else guardarSim();
@@ -1849,17 +1861,19 @@ function mudarSim(mid, fn, redesenhar){
 }
 $("#view").addEventListener("input", e => {
   const el = e.target, mid = el.dataset?.sm, campo = el.dataset?.sc; if (!mid || !campo) return;
-  const d = mudarSim(mid, n => { if (campo === "meta") n.meta = el.value; else { const x = n.itens.find(i => i.id === el.dataset.sx); if (x) x[campo] = el.value; } }, false);
+  const d = mudarSim(mid, n => { if (campo === "meta" || campo === "nome") n[campo] = el.value; else { const x = n.itens.find(i => i.id === el.dataset.sx); if (x) x[campo] = el.value; } }, false);
   const r = $("#simRes_" + mid); if (r) r.innerHTML = resultadoSim(d);
 });
 function acaoSim(b){
   const mid = b.dataset.sm, a = b.dataset.sacao;
-  if (a === "add") mudarSim(mid, d => d.itens.push({ id: uid(), titulo: "Prova " + (d.itens.length + 1), peso: "1", nota: "" }), true);
+  if (a === "nova"){ const id = "av_" + uid(); mudarSim(id, d => d.itens.push({ id: uid(), titulo: "Prova 1", peso: "1", nota: "" }), true); requestAnimationFrame(() => $("#nome_" + id)?.focus()); }
+  else if (a === "add") mudarSim(mid, d => d.itens.push({ id: uid(), titulo: "Prova " + (d.itens.length + 1), peso: "1", nota: "" }), true);
   else if (a === "del") mudarSim(mid, d => { d.itens = d.itens.filter(x => x.id !== b.dataset.sx); }, true);
-  else if (a === "limpar" || a === "copy"){
-    if (dadosSim(mid).itens.length && !b.dataset.arm){ b.dataset.arm = 1; const t = b.textContent; b.textContent = a === "copy" ? "Confirmar: troca a simulação" : "Confirmar: limpar";
+  else if (a === "limpar" || a === "copy" || a === "apagarSim"){
+    if (dadosSim(mid).itens.length && !b.dataset.arm){ b.dataset.arm = 1; const t = b.textContent; b.textContent = a === "copy" ? "Confirmar: troca a simulação" : a === "apagarSim" ? "Confirmar: apagar" : "Confirmar: limpar";
       setTimeout(() => { if (b.isConnected){ delete b.dataset.arm; b.textContent = t; } }, 3500); return; }
-    if (a === "limpar") mudarSim(mid, d => { d.itens = []; d.meta = ""; }, true);
+    if (a === "apagarSim"){ const { [mid]: _, ...resto } = S.config.simulacao || {}; salvarConfig({ ...S.config, simulacao: resto }); }
+    else if (a === "limpar") mudarSim(mid, d => { d.itens = []; d.meta = ""; }, true);
     else {
       const reais = S.provas.filter(p => p.materiaId === mid).sort((x, y) => (x.data || "9").localeCompare(y.data || "9"));
       if (!reais.length){ toast("Esta matéria ainda não tem provas cadastradas."); return; }
